@@ -1,0 +1,62 @@
+/* -----------------------------------------
+   Forum Sidebar Categories
+   Light: Skype | Dark: Gamma
+----------------------------------------- */
+
+/* Sidebar container */
+aside ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Category item links */
+aside ul li a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 500;
+  color: #374151;
+  transition: all 0.25s ease;
+}
+
+.dark aside ul li a {
+  color: #d1d1e5;
+}
+
+/* Hover + Active */
+aside ul li a:hover {
+  background: linear-gradient(135deg, #e8f1fb 0%, #dce9f8 100%);
+  color: #0078d7;
+  box-shadow: 0 1px 4px rgba(0, 120, 215, 0.15);
+  transform: translateX(4px);
+}
+
+.dark aside ul li a:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(109, 106, 255, 0.12),
+    rgba(157, 134, 255, 0.08)
+  );
+  color: #9d86ff;
+  box-shadow: 0 0 10px rgba(157, 134, 255, 0.15);
+  transform: translateX(4px);
+}
+
+/* Active category (for when selected) */
+aside ul li a.active {
+  background: linear-gradient(135deg, #00aaff, #0078d7);
+  color: #fff !important;
+  box-shadow: 0 0 12px rgba(0, 120, 215, 0.25);
+}
+
+.dark aside ul li a.active {
+  background: linear-gradient(135deg, #6d6aff, #9d86ff);
+  box-shadow: 0 0 20px rgba(157, 134, 255, 0.3);
+}
+
+/* Smooth pop animation */
+aside ul li a:hover,
+aside ul li a.active {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}

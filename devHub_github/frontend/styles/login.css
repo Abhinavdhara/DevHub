@@ -1,0 +1,189 @@
+/* ---------------------------------------------------
+   DevHub Login Page Styles
+   Light Mode: Skype Aesthetic
+   Dark Mode: Gamma Aesthetic
+--------------------------------------------------- */
+
+/* Smooth transitions */
+body {
+  font-family: "Inter", sans-serif;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+
+
+/* Main container */
+main {
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(20px);
+  transition: background 0.4s ease, box-shadow 0.4s ease, border 0.4s ease;
+}
+body.dark main {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 50px rgba(157, 134, 255, 0.12);
+}
+
+/* Logo glow */
+main > div > div {
+  animation: float 4s ease-in-out infinite;
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.45);
+}
+body.dark main > div > div {
+  box-shadow: 0 0 25px rgba(157, 134, 255, 0.4);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Input fields */
+input {
+  background: #f9fbff;
+  border: 1px solid #dbe7f5;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  color: #1a1f2b;
+  outline: none;
+  transition: all 0.25s ease;
+}
+input::placeholder {
+  color: #a3a3a3;
+}
+
+input:focus {
+  background: #ffffff;
+  border-color: #0078d7;
+  box-shadow: 0 0 8px rgba(0, 120, 215, 0.25);
+}
+
+body.dark input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f0f0ff;
+}
+body.dark input:focus {
+  border-color: #6d6aff;
+  box-shadow: 0 0 10px rgba(157, 134, 255, 0.4);
+}
+
+/* Labels */
+label {
+  font-weight: 500;
+  color: #1a1f2b;
+}
+body.dark label {
+  color: #ddddee;
+}
+
+/* Checkbox */
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #0078d7;
+  transition: transform 0.2s ease;
+}
+input[type="checkbox"]:hover {
+  transform: scale(1.1);
+}
+body.dark input[type="checkbox"] {
+  accent-color: #9d86ff;
+}
+
+/* Primary button */
+button[type="submit"] {
+  background: linear-gradient(135deg, #00aaff, #0078d7);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 15px rgba(0, 120, 215, 0.25);
+}
+
+button[type="submit"]:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 0 25px rgba(0, 120, 215, 0.3);
+}
+
+body.dark button[type="submit"] {
+  background: linear-gradient(135deg, #6d6aff, #9d86ff);
+  box-shadow: 0 0 20px rgba(157, 134, 255, 0.25);
+}
+body.dark button[type="submit"]:hover {
+  box-shadow: 0 0 30px rgba(157, 134, 255, 0.4);
+}
+
+/* OAuth buttons */
+button[type="button"] {
+  transition: all 0.25s ease;
+}
+button[type="button"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+body.dark button[type="button"]:hover {
+  box-shadow: 0 2px 10px rgba(157, 134, 255, 0.1);
+}
+
+/* Divider */
+div.my-6 span {
+  color: #9ca3af;
+}
+body.dark div.my-6 span {
+  color: #a7a7d4;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+a:hover {
+  color: #0078d7;
+}
+body.dark a:hover {
+  color: #9d86ff;
+}
+
+/* Theme toggle */
+#theme-toggle {
+  transition: background 0.3s ease, border 0.3s ease;
+}
+#theme-toggle:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+body.dark #theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Fade animation */
+main {
+  animation: fadeInUp 0.6s ease;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle highlight on hover links */
+a:hover,
+a:focus {
+  text-shadow: 0 0 6px rgba(99, 102, 241, 0.3);
+}

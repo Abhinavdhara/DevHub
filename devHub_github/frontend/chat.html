@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DevHub • Chat</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          boxShadow: {
+            soft: "0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.06)",
+            softdark: "0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35)",
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Theme Styles -->
+  <link rel="stylesheet" href="./css/chat.css" />
+</head>
+
+<body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased">
+  <!-- Topbar -->
+  <header
+    class="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/75 backdrop-blur dark:border-zinc-800/80 dark:bg-zinc-950/70">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center gap-3">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2">
+          <span
+            class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-sm font-bold text-white">{
+            }</span>
+          <span class="text-lg font-semibold tracking-tight">DevHub</span>
+        </a>
+
+        <!-- Search -->
+        <div class="hidden md:flex flex-1 justify-center">
+          <input id="top-search" type="text" placeholder="Search messages or users..."
+            class="w-full max-w-md rounded-2xl border border-zinc-200 bg-zinc-100 pl-10 pr-4 py-2.5 text-sm text-zinc-800 placeholder-zinc-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200" />
+        </div>
+
+        <!-- Actions -->
+        <div class="ml-auto flex items-center gap-2">
+          <button id="theme-toggle"
+            class="rounded-xl border border-zinc-200 bg-zinc-100 p-2 hover:bg-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+            aria-label="Toggle theme">
+            <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-zinc-700 dark:hidden"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707" />
+              <circle cx="12" cy="12" r="4" />
+            </svg>
+            <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="hidden h-5 w-5 text-zinc-300 dark:block"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+
+          <!-- Profile + dropdown -->
+          <div class="relative">
+            <button id="profile-toggle"
+              class="ml-1 inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+              aria-haspopup="menu" aria-expanded="false" aria-controls="profile-menu">
+              <span class="relative inline-block">
+                <img id="me-avatar"
+                  src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=80&w=80&auto=format&fit=crop"
+                  alt="Your profile" class="h-8 w-8 rounded-full object-cover" />
+                <span id="my-presence"
+                  class="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-zinc-950"
+                  aria-hidden="true"></span>
+              </span>
+            </button>
+
+            <!-- Floating profile menu -->
+            <div id="profile-menu" role="menu" class="hidden absolute right-0 mt-2 w-72 z-50">
+              <div
+                class="relative rounded-2xl border border-zinc-200 bg-white shadow-lg shadow-zinc-900/10 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-softdark">
+                <div
+                  class="absolute -top-2 right-6 h-4 w-4 rotate-45 bg-white border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800"
+                  aria-hidden="true"></div>
+
+                <!-- header -->
+                <div class="flex items-center gap-3 px-4 py-3 border-b border-zinc-200 dark:border-zinc-800">
+                  <img id="me-menu-avatar"
+                    src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=80&w=80&auto=format&fit=crop"
+                    class="h-9 w-9 rounded-full border border-zinc-200 dark:border-zinc-700" alt="Your avatar" />
+                  <div>
+                    <p id="me-name" class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">You</p>
+                    <p id="me-email" class="text-xs text-zinc-500 dark:text-zinc-400">—</p>
+                  </div>
+                </div>
+
+                <nav class="p-2 text-sm">
+                  <a href="index.html" role="menuitem"
+                    class="flex items-center gap-2 rounded-xl px-3 py-2 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">
+                    <span>🏠</span><span>Dev•Hub</span>
+                  </a>
+                  <a href="profile.html" role="menuitem"
+                    class="flex items-center gap-2 rounded-xl px-3 py-2 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">
+                    <span>👤</span><span>View Profile</span>
+                  </a>
+                  <a href="settings.html" role="menuitem"
+                    class="flex items-center gap-2 rounded-xl px-3 py-2 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">
+                    <span>⚙️</span><span>Account Settings</span>
+                  </a>
+                  <a href="forum.html" role="menuitem"
+                    class="flex items-center gap-2 rounded-xl px-3 py-2 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">
+                    <span>💬</span><span>My Discussions</span>
+                  </a>
+                </nav>
+
+                <div class="px-4 pb-3">
+                  <div class="rounded-xl border border-zinc-200 p-2 dark:border-zinc-800">
+                    <div class="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                      Status</div>
+                    <div class="mt-2 grid grid-cols-3 gap-1">
+                      <button type="button" data-status="online"
+                        class="status-btn rounded-lg px-2 py-1.5 text-xs bg-zinc-100 text-zinc-800 aria-pressed:bg-emerald-600 aria-pressed:text-white dark:bg-zinc-800 dark:text-zinc-200"
+                        aria-pressed="true">Online</button>
+                      <button type="button" data-status="busy"
+                        class="status-btn rounded-lg px-2 py-1.5 text-xs bg-zinc-100 text-zinc-800 aria-pressed:bg-amber-500 aria-pressed:text-white dark:bg-zinc-800 dark:text-zinc-200"
+                        aria-pressed="false">Busy</button>
+                      <button type="button" data-status="invisible"
+                        class="status-btn rounded-lg px-2 py-1.5 text-xs bg-zinc-100 text-zinc-800 aria-pressed:bg-zinc-600 aria-pressed:text-white dark:bg-zinc-800 dark:text-zinc-200"
+                        aria-pressed="false">Invisible</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="border-t border-zinc-200 px-4 py-2.5 text-sm dark:border-zinc-800">
+                  <button type="button" role="menuitem" id="signout-btn"
+                    class="w-full text-left text-red-500 hover:text-red-400">
+                    Sign out
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /Actions -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Chat Layout -->
+  <main class="mx-auto max-w-7xl h-[calc(100vh-4rem)] flex border-x border-zinc-200 dark:border-zinc-800">
+    <!-- Sidebar -->
+    <aside
+      class="hidden md:flex w-72 flex-col border-r border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 backdrop-blur-sm">
+      <div class="p-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+        <h2 class="text-sm font-semibold text-zinc-600 dark:text-zinc-300 uppercase">Chats</h2>
+        <button id="new-chat-btn" class="rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs px-2 py-1">+
+          New</button>
+      </div>
+      <div class="flex-1 overflow-y-auto">
+        <!-- Real user list goes here -->
+        <ul id="chatList" class="divide-y divide-zinc-100 dark:divide-zinc-800"></ul>
+      </div>
+    </aside>
+
+    <!-- Chat Window -->
+    <section class="flex-1 flex flex-col bg-white dark:bg-zinc-950">
+      <!-- Chat Header -->
+      <div
+        class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 px-4 py-3 backdrop-blur-sm">
+        <div class="flex items-center gap-3">
+          <img id="peer-avatar"
+            src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=80&auto=format&fit=crop"
+            class="h-9 w-9 rounded-full border border-zinc-200 dark:border-zinc-800" />
+          <div>
+            <p id="chat-title" class="font-medium text-zinc-800 dark:text-zinc-200">Select a chat</p>
+            <p id="chat-presence" class="text-xs text-zinc-500">—</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900" title="Mute">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-zinc-500" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path
+                d="M22 16.92v-1.84a4.48 4.48 0 0 0-1.26-3.16l-3.08-3.08a4.48 4.48 0 0 0-3.16-1.26h-1.84A4.48 4.48 0 0 0 8.5 8.5L5.42 11.58a4.48 4.48 0 0 0-1.26 3.16v1.84a4.48 4.48 0 0 0 1.26 3.16l3.08 3.08a4.48 4.48 0 0 0 3.16 1.26h1.84a4.48 4.48 0 0 0 3.16-1.26l3.08-3.08a4.48 4.48 0 0 0 1.26-3.16z" />
+            </svg>
+          </button>
+          <button class="p-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900" title="Archive">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-zinc-500" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="M22 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2" />
+              <rect x="2" y="8" width="20" height="14" rx="2" ry="2" />
+              <line x1="8" y1="21" x2="8" y2="13" />
+              <line x1="16" y1="21" x2="16" y2="13" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div id="messages"
+        class="flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] dark:bg-none">
+        <!-- (empty; realtime will render here) -->
+      </div>
+
+      <!-- Input -->
+      <div
+        class="border-t border-zinc-200 dark:border-zinc-800 p-3 bg-white/80 dark:bg-zinc-900/80 backdrop-blur flex items-center gap-2">
+        <input id="composer" type="text" placeholder="Type a message..."
+          class="flex-1 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100" />
+        <button id="send-btn"
+          class="rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 p-2 text-white hover:brightness-110"
+          title="Send">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path d="M22 2L11 13" />
+            <path d="M22 2L15 22l-4-9-9-4 20-7z" />
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Base UI script (theme, menu) -->
+  <script>
+    // Theme toggle
+    const html = document.documentElement;
+    const userPref = localStorage.getItem("theme");
+    const osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (userPref === "dark" || (!userPref && osDark)) html.classList.add("dark");
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      html.classList.toggle("dark");
+      localStorage.setItem("theme", html.classList.contains("dark") ? "dark" : "light");
+    });
+
+    // Profile dropdown toggle
+    const profileToggle = document.getElementById("profile-toggle");
+    const profileMenu = document.getElementById("profile-menu");
+    if (profileToggle && profileMenu) {
+      profileToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const expanded = profileToggle.getAttribute("aria-expanded") === "true";
+        profileToggle.setAttribute("aria-expanded", String(!expanded));
+        profileMenu.classList.toggle("hidden", expanded);
+      });
+      document.addEventListener("click", (e) => {
+        if (!profileMenu.contains(e.target) && !profileToggle.contains(e.target)) {
+          profileMenu.classList.add("hidden");
+          profileToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    // Status buttons + presence dot (local only)
+    const statusButtons = document.querySelectorAll(".status-btn");
+    const presenceDot = document.getElementById("my-presence");
+    statusButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        statusButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        presenceDot.classList.remove("bg-emerald-500", "bg-amber-500", "bg-zinc-500", "opacity-40");
+        const status = btn.dataset.status;
+        if (status === "online") presenceDot.classList.add("bg-emerald-500");
+        else if (status === "busy") presenceDot.classList.add("bg-amber-500");
+        else presenceDot.classList.add("bg-zinc-500", "opacity-40");
+      });
+    });
+  </script>
+
+  <!-- Realtime Chat -->
+  <script>window.__API_BASE__ = "http://localhost:8080";</script>
+  <script>
+    // Singleton guard (avoid double init)
+    if (!window.__DEVHUB_CHAT_INITED__) {
+      window.__DEVHUB_CHAT_INITED__ = true; (function () {
+        const API_BASE = window.__API_BASE__ || "http://localhost:8080";
+        const TOKEN_KEY = "accessToken";
+
+        // DOM hooks
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+        const fmt = ts => new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        const topSearch = $('#top-search');
+        const messages = $('#messages');
+        const chatList = $('#chatList');
+        const input = $('#composer');
+        const sendBtn = $('#send-btn');
+        const chatTitle = $('#chat-title');
+        const chatPresence = $('#chat-presence');
+
+        // Status banner
+        const statusBanner = document.createElement("div");
+        statusBanner.className = "sticky top-0 z-50 text-xs px-3 py-1 text-center hidden";
+        document.querySelector("header .max-w-7xl")?.appendChild(statusBanner);
+        const setBanner = (text, tone = "info") => {
+          const tones = {
+            info: "bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800",
+            ok: "bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800",
+            warn: "bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800"
+          };
+          statusBanner.className = "sticky top-0 z-50 text-xs px-3 py-1 text-center " + (tones[tone] || tones.info);
+          statusBanner.textContent = text;
+          statusBanner.classList.remove("hidden");
+          clearTimeout(setBanner._t); setBanner._t = setTimeout(() => statusBanner.classList.add("hidden"), 1600);
+        };
+
+        // Typing bar + new message pill
+        const typingBar = document.createElement("div");
+        typingBar.className = "px-4 py-1 text-xs text-zinc-500 dark:text-zinc-400 hidden";
+        messages?.before(typingBar);
+        const pill = document.createElement("button");
+        pill.className = "hidden absolute left-1/2 -translate-x-1/2 top-3 z-40 rounded-full bg-zinc-900/90 text-white text-xs px-3 py-1 shadow dark:bg-zinc-100/90 dark:text-zinc-900";
+        pill.textContent = "New messages";
+        messages?.parentElement?.appendChild(pill);
+
+        // State
+        const state = {
+          me: { id: null, name: "You", avatar: null, email: null },
+          roomId: null,
+          rooms: new Map(), // roomId -> { messages:[], lastReadTs:0, unread:0 }
+        };
+        const ensureRoom = id => { if (!state.rooms.has(id)) state.rooms.set(id, { messages: [], lastReadTs: 0, unread: 0 }); return state.rooms.get(id); };
+        const atBottom = () => !messages ? true :
+          Math.abs(messages.scrollHeight - messages.clientHeight - messages.scrollTop) < 8;
+        const scrollToBottom = () => { if (messages) messages.scrollTop = messages.scrollHeight; };
+        messages?.addEventListener("scroll", () => { pill.classList.toggle("hidden", atBottom()); maybeMarkRead(); });
+        pill.addEventListener("click", () => { scrollToBottom(); pill.classList.add("hidden"); });
+
+        // Auth
+        async function tryRefresh() {
+          const r = await fetch(`${API_BASE}/api/auth/refresh`, { method: "POST", credentials: "include" });
+          if (!r.ok) return null; const d = await r.json().catch(() => ({})); return d?.accessToken || null;
+        }
+        async function getAccessToken() {
+          const c = localStorage.getItem(TOKEN_KEY); if (c) return c; return await tryRefresh();
+        }
+        async function apiLogin(email, password) {
+          const r = await fetch(`${API_BASE}/api/auth/login`, { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "include", body: JSON.stringify({ email, password }) });
+          if (!r.ok) throw new Error("Invalid login"); const d = await r.json(); return d?.accessToken || null;
+        }
+        async function getMe(token) {
+          const r = await fetch(`${API_BASE}/api/auth/me`, { headers: { Authorization: `Bearer ${token}` } }); if (!r.ok) return null;
+          const d = await r.json(); return d?.user || null;
+        }
+
+        // Login overlay
+        function showLogin(onSuccess) {
+          const wrap = document.createElement("div");
+          wrap.style.cssText = "position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35);z-index:9999;";
+          wrap.innerHTML = `<div class="rounded-2xl shadow p-5 w-[320px] bg-white dark:bg-zinc-900">
+        <div class="text-lg font-semibold mb-3">Sign in</div>
+        <div class="space-y-2">
+          <input id="li_email" type="email" placeholder="Email" class="w-full rounded border px-3 py-2 bg-white dark:bg-zinc-800">
+          <input id="li_pwd" type="password" placeholder="Password" class="w-full rounded border px-3 py-2 bg-white dark:bg-zinc-800">
+        </div>
+        <button id="li_btn" class="mt-3 w-full rounded-lg bg-indigo-600 text-white px-3 py-2">Sign in</button>
+        <div id="li_err" class="text-xs text-red-600 mt-2"></div></div>`;
+          document.body.appendChild(wrap);
+          const email = $("#li_email", wrap), pwd = $("#li_pwd", wrap), btn = $("#li_btn", wrap), err = $("#li_err", wrap);
+          btn.addEventListener("click", async () => {
+            btn.disabled = true; err.textContent = "";
+            try {
+              const token = await apiLogin(email.value.trim(), pwd.value); if (!token) throw new Error("No access token");
+              localStorage.setItem(TOKEN_KEY, token); wrap.remove(); onSuccess(token);
+            } catch (e) { err.textContent = e.message || "Login failed"; btn.disabled = false; }
+          });
+        }
+
+        // Rendering
+        const renderIncoming = (m) => {
+          const row = document.createElement("div"); row.className = "flex items-end gap-3";
+          const img = document.createElement("img"); img.className = "h-8 w-8 rounded-full border border-zinc-200 dark:border-zinc-800";
+          img.src = m.avatar || "https://api.dicebear.com/9.x/initials/svg?seed=" + encodeURIComponent(m.from || "U");
+          const bub = document.createElement("div"); bub.className = "max-w-[70%] rounded-2xl bg-zinc-100 px-3 py-2 text-sm text-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-100";
+          bub.textContent = m.text;
+          row.appendChild(img); row.appendChild(bub);
+          const ts = document.createElement("div"); ts.className = "ml-11 text-[10px] text-zinc-500 mt-0.5"; ts.textContent = fmt(m.ts);
+          const frag = document.createDocumentFragment(); frag.appendChild(row); frag.appendChild(ts);
+          messages?.appendChild(frag);
+        };
+
+        const renderOutgoing = (m, { pending = false } = {}) => {
+          const wrap = document.createElement("div");
+          wrap.className = "flex justify-end";
+
+          const bub = document.createElement("div");
+          bub.className = "group max-w-[70%] rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 px-3 py-2 text-sm text-white shadow relative";
+          if (pending) bub.classList.add("opacity-70");   // <-- use class instead of style
+          bub.dataset.tmp = m.tmp || "";
+          bub.textContent = m.text;
+
+          // WhatsApp-style overlapped checks
+          const ticks = document.createElement("div");
+          ticks.className = "absolute -bottom-4 right-1 text-[11px] text-zinc-300/80 leading-none";
+          const t1 = document.createElement("span"); t1.textContent = "✔"; t1.className = "inline-block";
+          const t2 = document.createElement("span"); t2.textContent = "✔"; t2.className = "inline-block -ml-[8px]"; t2.style.position = "relative"; t2.style.top = "-1.5px";
+          ticks.appendChild(t1); ticks.appendChild(t2);
+          bub.appendChild(ticks);
+          wrap.appendChild(bub);
+
+          const ts = document.createElement("div");
+          ts.className = "text-[10px] text-zinc-500 mt-0.5 text-right";
+          ts.textContent = fmt(m.ts);
+
+          const frag = document.createDocumentFragment();
+          frag.appendChild(wrap); frag.appendChild(ts);
+          messages?.appendChild(frag);
+          return bub;
+        };
+
+
+        // Sidebar helpers
+        function makeChatRow(u, socket) {
+          const li = document.createElement("li");
+          li.dataset.userId = u.id;
+          li.className = "flex items-center gap-3 px-3 py-2 cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800/50";
+          li.innerHTML = `<img src="${u.avatarUrl || "https://api.dicebear.com/9.x/initials/svg?seed=" + encodeURIComponent(u.name || u.username)}"
+              class="h-8 w-8 rounded-full border border-zinc-200 dark:border-zinc-800"/>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between">
+            <p class="text-sm font-medium truncate">${u.name || u.username}</p>
+            <time class="text-[11px] text-zinc-500" data-time=""></time>
+          </div>
+          <p class="text-xs text-zinc-500 truncate" data-snippet=""></p>
+        </div>
+        <span class="ml-2 hidden text-[11px] px-1.5 py-0.5 rounded-full bg-indigo-600 text-white" data-unread="0"></span>`;
+          li.addEventListener("click", async () => {
+            const token = localStorage.getItem(TOKEN_KEY);
+            const r = await fetch(`${API_BASE}/api/chats/dm/${u.id}`, { headers: { Authorization: `Bearer ${token}` } });
+            const { room } = await r.json();
+            if (!room?.id) return;
+            await switchRoom(room.id, { title: u.name || u.username }, socket, token);
+            const badge = li.querySelector("[data-unread]"); badge.textContent = ""; badge.setAttribute("data-unread", "0"); badge.classList.add("hidden");
+          });
+          return li;
+        }
+
+        async function loadAllUsers(token, socket) {
+          if (!chatList) return;
+          chatList.innerHTML = ""; // clear placeholders
+          let items = [];
+          try {
+            const r = await fetch(`${API_BASE}/api/users?search=`, { headers: { Authorization: `Bearer ${token}` } });
+            if (r.ok) items = (await r.json()).items || [];
+          } catch (e) { console.error("[users]", e); }
+          const seenUsers = new Set();
+          for (const it of items) {
+            const u = {
+              id: String(it.id || it._id || it.userId || it.sub || ""),
+              name: it.name || it.fullName || it.username || it.email || "User",
+              username: it.username || "",
+              avatarUrl: it.avatarUrl || it.avatar || ""
+            };
+            if (!u.id || seenUsers.has(u.id)) continue;
+            seenUsers.add(u.id);
+            chatList.appendChild(makeChatRow(u, socket));
+          }
+        }
+
+        // Search suggest uses /api/users?search=
+        function enableUserSuggest(socket, token) {
+          const input = topSearch; if (!input) return;
+          const box = document.createElement("div");
+          box.className = "absolute mt-10 w-full max-w-md rounded-2xl border border-zinc-200 bg-white shadow dark:border-zinc-800 dark:bg-zinc-900 hidden";
+          input.parentElement.style.position = "relative"; input.parentElement.appendChild(box);
+          let t = null; const deb = (fn, ms = 200) => (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
+          async function query(q) {
+            const r = await fetch(`${API_BASE}/api/users?search=${encodeURIComponent(q)}`, { headers: { Authorization: `Bearer ${token}` } });
+            const d = await r.json().catch(() => ({})); return d?.items || [];
+          }
+          function render(items) {
+            box.innerHTML = ""; if (!items.length) { box.classList.add("hidden"); return; }
+            for (const raw of items) {
+              const it = {
+                id: String(raw.id || raw._id || raw.userId || raw.sub || ""),
+                name: raw.name || raw.fullName || raw.username || raw.email || "User",
+                username: raw.username || "",
+                avatarUrl: raw.avatarUrl || raw.avatar || ""
+              };
+              if (!it.id) continue;
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "w-full flex items-center gap-3 px-3 py-2 hover:bg-zinc-50 dark:hover:bg-zinc-800/60 text-left";
+              btn.innerHTML = `<img src="${it.avatarUrl || ""}" class="h-7 w-7 rounded-full"><div><div class="text-sm font-medium">${it.name}</div><div class="text-xs text-zinc-500">@${it.username || ""}</div></div>`;
+              btn.addEventListener("click", async () => {
+                box.classList.add("hidden"); input.value = "";
+                const rr = await fetch(`${API_BASE}/api/chats/dm/${it.id}`, { headers: { Authorization: `Bearer ${token}` } });
+                const { room } = await rr.json(); if (!room?.id) { setBanner("Could not open DM", "warn"); return; }
+                await switchRoom(room.id, { title: it.name }, socket, token);
+              });
+              box.appendChild(btn);
+            }
+            box.classList.remove("hidden");
+          }
+          input.addEventListener("input", deb(async e => {
+            const q = e.target.value.trim(); if (!q) { box.classList.add("hidden"); return; }
+            render(await query(q));
+          }, 200));
+          document.addEventListener("click", (ev) => { if (!box.contains(ev.target) && ev.target !== input) box.classList.add("hidden"); });
+        }
+
+        // replace your current switchRoom with this:
+        async function switchRoom(roomId, meta, socket, token) {
+          if (!roomId || state.roomId === roomId) return;
+
+          // leave previous
+          const prev = state.roomId;
+          state.roomId = roomId;
+          if (socket && prev) socket.emit("room:leave", { roomId: prev });
+
+          // clear UI immediately
+          if (messages) messages.innerHTML = "";
+
+          // mark hydrating so message:new won't double-render
+          state._hydratingRoomId = roomId;
+
+          // join the room first (so presence etc. works)
+          socket?.emit("room:join", { roomId });
+
+          // fetch canonical history
+          let hist = [];
+          try {
+            const hr = await fetch(`${API_BASE}/api/chats/${roomId}/messages?limit=50`, {
+              headers: { Authorization: `Bearer ${token}` }
+            });
+            hist = (await hr.json()).items || [];
+          } catch (e) {
+            console.error("[history]", e);
+          }
+
+          // replace cache with canonical history, then render ONCE
+          const room = ensureRoom(roomId);
+          room.messages = hist.slice();            // this is the single source of truth now
+          // (optional) room.pending = [];         // drop any stale optimistic entries
+
+          for (const m of room.messages) {
+            (String(m.from) === String(state.me.id) ? renderOutgoing : renderIncoming)(m);
+          }
+          if (messages) messages.scrollTop = messages.scrollHeight;
+
+          // header + presence
+          if (meta?.title) {
+            const nameEl = document.getElementById("chat-title");
+            if (nameEl) nameEl.textContent = meta.title;
+          }
+          const pres = document.getElementById("chat-presence");
+          if (pres) pres.textContent = "Online";
+          socket?.emit("presence:watch", { roomId });
+
+          // done hydrating
+          state._hydratingRoomId = null;
+        }
+
+
+        // Dedupe tracking
+        const seenByRoom = new Map(); // roomId -> Set(messageId)
+        function upsertSidebarFromMessage(msg) {
+          if (!chatList) return;
+          const peerId = String(msg.from) === String(state.me.id) ? null : String(msg.from);
+          if (!peerId) return;
+          const row = chatList.querySelector(`li[data-user-id="${peerId}"]`); if (!row) return;
+          row.querySelector('[data-snippet]').textContent = msg.text || "";
+          row.querySelector('[data-time]').textContent = fmt(msg.ts);
+          if (msg.roomId !== state.roomId) {
+            const b = row.querySelector("[data-unread]");
+            const n = parseInt(b.getAttribute("data-unread") || "0", 10) + 1;
+            b.setAttribute("data-unread", String(n)); b.textContent = n; b.classList.remove("hidden");
+          }
+          chatList.insertBefore(row, chatList.firstChild);
+        }
+
+        // Bootstrap
+        (async function main() {
+          try {
+            let token = await getAccessToken();
+            if (!token) { showLogin((tok) => init(tok)); return; }
+            init(token);
+          } catch (e) { console.error("[bootstrap]", e); setBanner(e.message || "Init failed", "warn"); }
+        })();
+
+        async function init(token) {
+          try {
+            const me = await getMe(token);
+            if (!me) { showLogin((tok) => init(tok)); return; }
+            state.me.id = String(me.id || me._id || me.userId || me.sub || "");
+            state.me.name = me.name || "You";
+            state.me.avatar = me.avatarUrl || me.avatar || null;
+            state.me.email = me.email || "";
+            localStorage.setItem(TOKEN_KEY, token);
+            if (state.me.avatar) {
+              const av1 = document.getElementById("me-avatar");
+              const av2 = document.getElementById("me-menu-avatar");
+              av1 && (av1.src = state.me.avatar);
+              av2 && (av2.src = state.me.avatar);
+            }
+            const meName = document.getElementById("me-name");
+            const meEmail = document.getElementById("me-email");
+            meName && (meName.textContent = state.me.name);
+            meEmail && (meEmail.textContent = state.me.email || "");
+
+            // load socket.io client
+            if (!window.io) {
+              await new Promise((res, rej) => { const s = document.createElement("script"); s.src = `${API_BASE}/socket.io/socket.io.js`; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+            }
+            const socket = io(API_BASE, { transports: ["websocket"], auth: { token } });
+
+            // status
+            socket.on("connect", () => setBanner("Connected", "ok"));
+            socket.on("disconnect", () => setBanner("Disconnected", "warn"));
+            socket.on("connect_error", (e) => { console.error("[socket] connect_error", e); setBanner("Socket error", "warn"); });
+
+            // typing
+            const sendTyping = kind => socket.emit("typing", { roomId: state.roomId, kind });
+            input?.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendCurrent(socket, token); return; }
+              if (!state.roomId) return;
+              sendTyping("start"); clearTimeout(init._t); init._t = setTimeout(() => sendTyping("stop"), 600);
+            });
+            socket.on("typing", ({ roomId, userId, kind }) => {
+              if (roomId !== state.roomId || String(userId) === String(state.me.id)) return;
+              typingBar.classList.toggle("hidden", kind !== "start");
+            });
+
+
+            socket.on("message:ack", ({ clientId, serverMsg }) => {
+              // find the optimistic bubble by its tmp id
+              const sel = `[data-tmp="${clientId}"]`;
+              const bub = messages?.querySelector(sel);
+              if (!bub) return; // maybe you switched rooms; safe to ignore
+
+              // un-fade and clear any failure ring if present
+              bub.classList.remove("opacity-70", "ring-2", "ring-amber-400");
+
+              // show double tick
+              const ticks = bub.querySelector(".absolute");
+              if (ticks) {
+                const s = ticks.querySelectorAll("span");
+                if (s[1]) s[1].style.visibility = "visible";
+              }
+
+              // replace temp message in cache with the server one (if provided)
+              if (serverMsg) {
+                const room = ensureRoom(serverMsg.roomId || state.roomId);
+                const idx = room.messages.findIndex(m => m.id === clientId);
+                if (idx !== -1) room.messages[idx] = serverMsg;
+              }
+            });
+
+
+            // message:new (deduped, realtime, sidebar update)
+            socket.on("message:new", (msg) => {
+              // if we're currently hydrating this room from history, skip live echo
+              if (state._hydratingRoomId && state._hydratingRoomId === msg.roomId) return;
+
+              const set = seenByRoom.get(msg.roomId) || new Set();
+              if (set.has(msg.id)) return;
+              set.add(msg.id); seenByRoom.set(msg.roomId, set);
+
+              const room = ensureRoom(msg.roomId);
+              room.messages.push(msg);
+
+              if (msg.roomId === state.roomId) {
+                if (String(msg.from) !== String(state.me.id)) {
+                  renderIncoming(msg);
+                  const nearBottom = Math.abs(messages.scrollHeight - messages.clientHeight - messages.scrollTop) < 8;
+                  if (nearBottom) messages.scrollTop = messages.scrollHeight;
+                  else pill.classList.remove("hidden");
+                }
+              }
+
+              upsertSidebarFromMessage(msg);
+            });
+
+
+            // read receipts (basic tint)
+            socket.on("message:read_upsert", ({ roomId }) => {
+              if (roomId !== state.roomId) return;
+              $$(".flex.justify-end", messages).forEach(w => { const t = w.querySelector(".absolute"); if (t) t.classList.add("text-emerald-400"); });
+            });
+
+            // search & sidebar
+            enableUserSuggest(socket, token);
+            await loadAllUsers(token, socket);
+
+            // send
+            sendBtn?.addEventListener("click", () => sendCurrent(socket, token));
+
+            function sendCurrent(socket, token) {
+              if (!state.roomId) {
+                setBanner("Pick a user from search or sidebar first", "warn");
+                return;
+              }
+              const text = (input?.value || "").trim();
+              if (!text) return;
+
+              const tmp = "tmp_" + Math.random().toString(36).slice(2, 9);
+              const ts = Date.now();
+              const room = ensureRoom(state.roomId);
+
+              // Fade ONLY when offline
+              const isOffline = !(socket && socket.connected);
+              const bub = renderOutgoing({ id: tmp, tmp, text, ts }, { pending: isOffline });
+
+              // Cache our temp message
+              room.messages.push({ id: tmp, roomId: state.roomId, from: state.me.id, text, ts });
+              input.value = "";
+
+              const sendNow = () => {
+                // Use a timeout so we can mark failures cleanly
+                socket.timeout(7000).emit(
+                  "message:send",
+                  { roomId: state.roomId, clientId: tmp, text },
+                  (err, serverMsg) => {
+                    if (err) {
+                      // keep faded + show retry ring
+                      bub.classList.add("opacity-70", "ring-2", "ring-amber-400");
+                      bub.title = "Failed. Click to retry.";
+                      bub.addEventListener(
+                        "click",
+                        () => {
+                          bub.classList.remove("ring-2", "ring-amber-400");
+                          sendNow();
+                        },
+                        { once: true }
+                      );
+                      return;
+                    }
+
+                    // success → un-fade & show double tick
+                    bub.classList.remove("opacity-70", "ring-2", "ring-amber-400");
+                    const ticks = bub.querySelector(".absolute");
+                    if (ticks) {
+                      const s = ticks.querySelectorAll("span");
+                      if (s[1]) s[1].style.visibility = "visible"; // second ✔
+                    }
+
+                    // replace temp with server copy in cache
+                    const idx = room.messages.findIndex((m) => m.id === tmp);
+                    if (idx >= 0) room.messages[idx] = serverMsg;
+                  }
+                );
+              };
+
+              if (isOffline) {
+                setBanner("Offline: message queued", "warn");
+                // try once on next reconnect
+                const onConnect = () => {
+                  socket.off("connect", onConnect);
+                  sendNow();
+                };
+                socket.on("connect", onConnect);
+              } else {
+                sendNow();
+              }
+            }
+
+            function maybeMarkRead() {
+              if (!state.roomId || !messages) return;
+              if (!atBottom()) return;
+              const room = ensureRoom(state.roomId);
+              const last = room.messages.at(-1)?.ts;
+              if (!last || last <= room.lastReadTs) return;
+              room.lastReadTs = last;
+              socket.emit("message:read_upto", { roomId: state.roomId, ts: last });
+            }
+            window.maybeMarkRead = maybeMarkRead;
+
+            // sign out (optional UX)
+            const signoutBtn = document.getElementById("signout-btn");
+            signoutBtn?.addEventListener("click", async () => {
+              localStorage.removeItem(TOKEN_KEY);
+              setBanner("Signed out", "ok");
+              location.reload();
+            });
+
+
+          } catch (e) { console.error("[init]", e); setBanner(e.message || "Init failed", "warn"); }
+        }
+      })();
+    }
+  </script>
+</body>
+
+</html>

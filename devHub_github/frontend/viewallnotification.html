@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DevHub • Notifications</title>
+
+    <!-- Tailwind (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            boxShadow: {
+              soft: '0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.06)',
+              softdark: '0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35)'
+            }
+          }
+        }
+      };
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS (light/dark tokens + polish) -->
+    <style>
+      :root { color-scheme: light dark; }
+      html, body { height: 100%; }
+      body {
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI,
+          Roboto, Helvetica, Arial;
+      }
+      .mono {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+          Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      /* Smooth theme transitions */
+      * {
+        transition:
+          background-color .25s ease,
+          color .25s ease,
+          border-color .25s ease,
+          box-shadow .25s ease;
+      }
+      /* Nice scrollbar */
+      ::-webkit-scrollbar{ height:10px; width:10px; }
+      ::-webkit-scrollbar-thumb{
+        background: rgba(120,120,128,.25);
+        border-radius: 999px;
+      }
+      html.dark ::-webkit-scrollbar-thumb{
+        background: rgba(120,120,128,.35);
+      }
+    </style>
+  </head>
+
+  <body class="bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+    <div class="min-h-screen">
+      <!-- Topbar (same style as home) -->
+      <header class="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/75 backdrop-blur supports-[backdrop-filter]:bg-white/55 dark:border-zinc-800/80 dark:bg-zinc-950/70">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="flex h-16 items-center gap-3">
+            <!-- Logo -->
+            <a href="./index.html" class="group inline-flex items-center gap-2 rounded-xl px-2 py-1">
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-sm font-bold text-white shadow-soft">
+                { }
+              </span>
+              <span class="text-lg font-semibold tracking-tight">DevHub</span>
+            </a>
+
+            <!-- Search (same as home, non-functional here) -->
+            <div class="hidden md:flex flex-1 items-center">
+              <label for="global-search" class="sr-only">Search</label>
+              <div class="relative w-full max-w-xl">
+                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-zinc-400 dark:text-zinc-500">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" />
+                  </svg>
+                </span>
+                <input
+                  id="global-search"
+                  type="search"
+                  placeholder="Search discussions, projects, people…"
+                  class="w-full rounded-2xl border border-zinc-200 bg-zinc-100 pl-10 pr-12 py-2.5 text-sm text-zinc-800 placeholder-zinc-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200"
+                />
+                <kbd class="mono absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 text-[10px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                  ⌘K
+                </kbd>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="ml-auto flex items-center gap-2">
+              <button class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 px-3 py-2 text-sm font-medium text-white shadow-soft hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                Create
+              </button>
+              <button class="rounded-xl border border-zinc-200 bg-zinc-100 p-2 hover:bg-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800" aria-label="Notifications">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8" />
+                  <path d="M10.3 21a1.7 1.7 0 0 0 3.4 0" />
+                </svg>
+              </button>
+              <button
+                id="theme-toggle"
+                class="rounded-xl border border-zinc-200 bg-zinc-100 p-2 hover:bg-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+                aria-label="Toggle theme"
+              >
+                <svg
+                  id="icon-sun"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5 text-zinc-700 dark:hidden"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707"
+                  />
+                  <circle cx="12" cy="12" r="4" />
+                </svg>
+                <svg
+                  id="icon-moon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="hidden h-5 w-5 text-zinc-300 dark:block"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                  />
+                </svg>
+              </button>
+              <button class="ml-1 inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-zinc-200 dark:border-zinc-800">
+                <img
+                  src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=80&w=80&auto=format&fit=crop"
+                  alt="User avatar"
+                  class="h-full w-full object-cover"
+                />
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page: Notifications -->
+      <main class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header row -->
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-500 mb-1">
+              Activity
+            </div>
+            <h1 class="text-2xl font-semibold tracking-tight flex items-center gap-2">
+              Notifications
+              <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-medium text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-200">
+                8 new
+              </span>
+            </h1>
+            <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+              See everything that’s happening across your discussions, projects, and connections.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button class="hidden sm:inline-flex items-center gap-1 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+              Mark all as read
+            </button>
+            <select class="rounded-xl border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs text-zinc-700 outline-none hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800">
+              <option>Last 7 days</option>
+              <option>Last 30 days</option>
+              <option>All time</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="mb-5 inline-flex flex-wrap items-center gap-2 rounded-2xl border border-zinc-200 bg-white p-1 text-xs shadow-soft dark:border-zinc-800 dark:bg-zinc-900/70 dark:shadow-softdark">
+          <button class="px-3 py-1.5 rounded-xl bg-zinc-100 text-zinc-900 font-medium dark:bg-zinc-800 dark:text-zinc-100">
+            All
+          </button>
+          <button class="px-3 py-1.5 rounded-xl text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">
+            Mentions
+          </button>
+          <button class="px-3 py-1.5 rounded-xl text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">
+            Discussions
+          </button>
+          <button class="px-3 py-1.5 rounded-xl text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">
+            Projects
+          </button>
+          <button class="px-3 py-1.5 rounded-xl text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">
+            Connections
+          </button>
+          <button class="px-3 py-1.5 rounded-xl text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">
+            System
+          </button>
+        </div>
+
+        <!-- SECTION: Today -->
+        <section class="space-y-3 mb-8">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-500">
+            Today
+          </h2>
+
+          <!-- Notification item (unread) -->
+          <article class="flex gap-3 rounded-2xl border border-indigo-100 bg-indigo-50/80 p-3.5 shadow-soft dark:border-indigo-500/30 dark:bg-indigo-500/10">
+            <div class="mt-0.5 flex h-9 w-9 items-center justify-center rounded-full bg-indigo-600 text-white text-sm">
+              💬
+            </div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-sm">
+                    <span class="font-semibold text-zinc-900 dark:text-zinc-50">@anita</span>
+                    <span class="text-zinc-700 dark:text-zinc-200"> replied to your discussion </span>
+                    <a href="#" class="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+                      “Top 10 security pitfalls…”
+                    </a>
+                  </p>
+                  <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+                    “We usually add a Web Application Firewall in front of the chat gateway and…”
+                  </p>
+                </div>
+                <div class="flex flex-col items-end gap-1">
+                  <span class="text-[11px] text-zinc-500 dark:text-zinc-400">
+                    5 min ago
+                  </span>
+                  <span class="inline-flex h-2 w-2 rounded-full bg-indigo-500"></span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Notification item -->
+          <article class="flex gap-3 rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/70 dark:shadow-softdark">
+            <div class="mt-0.5 flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 text-sm dark:bg-emerald-500/15 dark:text-emerald-300">
+              🤝
+            </div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-sm">
+                    <span class="font-semibold text-zinc-900 dark:text-zinc-50">@mohit</span>
+                    <span class="text-zinc-700 dark:text-zinc-200"> accepted your connection request</span>
+                  </p>
+                  <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+                    You can now collaborate and message directly.
+                  </p>
+                </div>
+                <span class="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  23 min ago
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Notification item -->
+          <article class="flex gap-3 rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/70 dark:shadow-softdark">
+            <div class="mt-0.5 flex h-9 w-9 items-center justify-center rounded-full bg-violet-500/10 text-violet-600 text-sm dark:bg-violet-500/15 dark:text-violet-300">
+              📦
+            </div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-sm">
+                    <span class="font-semibold text-zinc-900 dark:text-zinc-50">DevHub / Realtime Chat</span>
+                    <span class="text-zinc-700 dark:text-zinc-200"> had new activity</span>
+                  </p>
+                  <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400 mono">
+                    * feat(ws): add message reactions
+                  </p>
+                </div>
+                <span class="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  1 h ago
+                </span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- SECTION: This week -->
+        <section class="space-y-3 mb-8">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-500">
+            This week
+          </h2>
+
+          <article class="flex gap-3 rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/70 dark:shadow-softdark">
+            <div class="mt-0.5 flex h-9 w-9 items-center justify-center rounded-full bg-indigo-500/10 text-indigo-600 text-sm dark:bg-indigo-500/15 dark:text-indigo-300">
+              @
+            </div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-sm">
+                    <span class="font-semibold text-zinc-900 dark:text-zinc-50">@arjun</span>
+                    <span class="text-zinc-700 dark:text-zinc-200"> mentioned you in </span>
+                    <a href="#" class="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+                      “Designing a realtime presence system”
+                    </a>
+                  </p>
+                  <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+                    “I think @you might have some good insight on this from your last project…”
+                  </p>
+                </div>
+                <span class="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  2 days ago
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="flex gap-3 rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/70 dark:shadow-softdark">
+            <div class="mt-0.5 flex h-9 w-9 items-center justify-center rounded-full bg-amber-500/10 text-amber-600 text-sm dark:bg-amber-500/15 dark:text-amber-300">
+              📌
+            </div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-sm">
+                    Your discussion
+                    <a href="#" class="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+                      “Node.js queue vs Kafka”
+                    </a>
+                    was marked as “Solved”
+                  </p>
+                  <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+                    Marked by @rhea • 8 replies • 132 views
+                  </p>
+                </div>
+                <span class="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  4 days ago
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="flex gap-3 rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/70 dark:shadow-softdark">
+            <div class="mt-0.5 flex h-9 w-9 items-center justify-center rounded-full bg-cyan-500/10 text-cyan-600 text-sm dark:bg-cyan-500/15 dark:text-cyan-300">
+              📅
+            </div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-sm">
+                    You’re registered for
+                    <span class="font-medium text-zinc-900 dark:text-zinc-50">“DevHub Hack Night”</span>
+                  </p>
+                  <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+                    Sat, Nov 15 • Bengaluru • Starts in 3 days
+                  </p>
+                </div>
+                <button class="rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800">
+                  Add to calendar
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- SECTION: Earlier -->
+        <section class="space-y-3">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-500">
+            Earlier
+          </h2>
+
+          <article class="flex gap-3 rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/70 dark:shadow-softdark">
+            <div class="mt-0.5 flex h-9 w-9 items-center justify-center rounded-full bg-zinc-200/70 text-zinc-700 text-sm dark:bg-zinc-800 dark:text-zinc-300">
+              ⚙️
+            </div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-sm">
+                    Your password was successfully updated
+                  </p>
+                  <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+                    If this wasn’t you, please secure your account immediately.
+                  </p>
+                </div>
+                <span class="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  2 weeks ago
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="flex gap-3 rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/70 dark:shadow-softdark">
+            <div class="mt-0.5 flex h-9 w-9 items-center justify-center rounded-full bg-rose-500/10 text-rose-600 text-sm dark:bg-rose-500/15 dark:text-rose-300">
+              🚨
+            </div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-sm">
+                    We noticed a sign-in from a new device
+                  </p>
+                  <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+                    Chrome on Windows • Bengaluru • 3 weeks ago
+                  </p>
+                </div>
+                <button class="rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] text-rose-600 hover:bg-rose-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-rose-300 dark:hover:bg-rose-500/10">
+                  Review activity
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="mt-10 border-t border-zinc-200/60 py-8 text-center text-xs text-zinc-500 dark:border-zinc-900/60 dark:text-zinc-500">
+        © <span id="year"></span> DevHub. Built for builders.
+      </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+      // Year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Theme: honor persisted choice, fall back to OS preference
+      const html = document.documentElement;
+      const userPref = localStorage.getItem('theme');
+      const osPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (userPref === 'dark' || (!userPref && osPrefersDark)) html.classList.add('dark');
+
+      // Toggle
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        html.classList.toggle('dark');
+        const isDark = html.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      });
+    </script>
+  </body>
+</html>

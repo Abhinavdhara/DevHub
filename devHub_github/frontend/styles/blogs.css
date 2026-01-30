@@ -1,0 +1,213 @@
+/* ---------------------------------------------------
+   DevHub Blogs Page Styles
+   Light Mode: Skype Aesthetic
+   Dark Mode: Gamma Aesthetic
+--------------------------------------------------- */
+
+/* Smooth transitions */
+body {
+  font-family: "Inter", sans-serif;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ---------- Layout Containers ---------- */
+main {
+  animation: fadeInUp 0.6s ease;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sidebar Headings */
+aside h3 {
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #4b5563;
+  font-size: 0.85rem;
+}
+.dark aside h3 {
+  color: #a1a1c7;
+}
+
+/* Sidebar Links */
+aside ul li a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #1f2937;
+  transition: all 0.3s ease;
+}
+aside ul li a:hover {
+  background: linear-gradient(135deg, #e8f1fb, #dce9f8);
+  color: #0078d7;
+  transform: translateX(3px);
+}
+.dark aside ul li a {
+  color: #e5e5f5;
+}
+.dark aside ul li a:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(109, 106, 255, 0.15),
+    rgba(157, 134, 255, 0.08)
+  );
+  color: #9d86ff;
+  transform: translateX(3px);
+}
+
+/* Sidebar Tags */
+aside span {
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+aside span:hover {
+  transform: scale(1.05);
+  background: #e3f2fd;
+  color: #0078d7;
+}
+.dark aside span:hover {
+  background: rgba(157, 134, 255, 0.1);
+  color: #9d86ff;
+}
+
+/* Sidebar CTA Button */
+aside button {
+  transition: all 0.3s ease;
+  box-shadow: 0 0 18px rgba(0, 120, 215, 0.25);
+}
+aside button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+.dark aside button {
+  box-shadow: 0 0 25px rgba(157, 134, 255, 0.25);
+}
+.dark aside button:hover {
+  box-shadow: 0 0 35px rgba(157, 134, 255, 0.35);
+}
+
+/* ---------- Featured Blog Card ---------- */
+article.bg-gradient-to-br {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+article.bg-gradient-to-br:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(0, 120, 215, 0.25);
+}
+article.bg-gradient-to-br::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(60deg, rgba(255, 255, 255, 0.1), transparent);
+  transform: skewX(-20deg);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+article.bg-gradient-to-br:hover::after {
+  opacity: 1;
+}
+
+/* ---------- Blog Cards ---------- */
+section article {
+  transition: all 0.3s ease;
+}
+section article:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 120, 215, 0.08);
+}
+.dark section article:hover {
+  box-shadow: 0 8px 25px rgba(157, 134, 255, 0.12);
+}
+
+/* Blog Author Avatars */
+section article img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+section article img:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 12px rgba(0, 120, 215, 0.25);
+}
+.dark section article img:hover {
+  box-shadow: 0 0 15px rgba(157, 134, 255, 0.25);
+}
+
+/* Blog Titles */
+section article h2 {
+  font-weight: 600;
+  color: #111827;
+  transition: color 0.3s ease;
+}
+section article h2:hover {
+  color: #0078d7;
+}
+.dark section article h2 {
+  color: #e5e5f5;
+}
+.dark section article h2:hover {
+  color: #9d86ff;
+}
+
+/* Blog Text */
+section article p {
+  color: #374151;
+  line-height: 1.6;
+}
+.dark section article p {
+  color: #cfcfe9;
+}
+
+/* Blog Tags */
+section article span {
+  transition: all 0.3s ease;
+}
+section article span:hover {
+  background: #e8f1fb;
+  color: #0078d7;
+}
+.dark section article span:hover {
+  background: rgba(157, 134, 255, 0.15);
+  color: #9d86ff;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cdd9e8;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0078d7;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(157, 134, 255, 0.25);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #9d86ff;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+  article.bg-gradient-to-br {
+    padding: 1.5rem;
+  }
+  section article {
+    padding: 1.25rem;
+  }
+}

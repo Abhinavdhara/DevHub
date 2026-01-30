@@ -1,0 +1,296 @@
+/* ==========================================================================
+   DevHub Chat – Skype Light & Gamma Dark Theme
+   Consistent with devhub-theme.css
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Light (Skype) */
+  --chat-bg-light: #f3f8fd;
+  --chat-surface-light: #ffffff;
+  --chat-border-light: #dbe7f5;
+  --chat-accent-light: linear-gradient(135deg, #00aaff, #0078d7);
+  --chat-text-primary-light: #1a1f2b;
+  --chat-text-secondary-light: #4b5563;
+
+  /* Dark (Gamma) */
+  --chat-bg-dark: #0b0b15;
+  --chat-surface-dark: rgba(255, 255, 255, 0.04);
+  --chat-surface-dark-glass: rgba(255, 255, 255, 0.07);
+  --chat-border-dark: rgba(255, 255, 255, 0.08);
+  --chat-accent-dark: linear-gradient(135deg, #6d6aff, #9d86ff);
+  --chat-text-primary-dark: #f5f5ff;
+  --chat-text-secondary-dark: #a1a1bb;
+
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --transition: 0.25s ease-in-out;
+}
+
+/* ===========================
+   Base Layout
+   =========================== */
+body {
+  background: var(--chat-bg-light);
+  color: var(--chat-text-primary-light);
+  transition: background var(--transition), color var(--transition);
+}
+html.dark body {
+  background: var(--chat-bg-dark);
+  color: var(--chat-text-primary-dark);
+}
+
+/* ===========================
+   Sidebar
+   =========================== */
+aside {
+  background: var(--chat-surface-light);
+  border-right: 1px solid var(--chat-border-light);
+  transition: background var(--transition), border-color var(--transition);
+}
+html.dark aside {
+  background: var(--chat-surface-dark);
+  border-color: var(--chat-border-dark);
+}
+aside ul li { transition: background var(--transition); }
+aside ul li:hover { background: rgba(0, 122, 255, 0.08); }
+html.dark aside ul li:hover { background: rgba(109, 106, 255, 0.12); }
+
+/* Active Chat Highlight */
+aside ul li.active { background: var(--chat-accent-light); color: white; }
+html.dark aside ul li.active { background: var(--chat-accent-dark); color: white; }
+
+/* ===========================
+   Chat Window
+   =========================== */
+section {
+  background: var(--chat-surface-light);
+  transition: background var(--transition);
+}
+html.dark section { background: var(--chat-bg-dark); }
+
+/* ===========================
+   Chat Header
+   =========================== */
+section > div:first-child {
+  background: rgba(255, 255, 255, 0.75);
+  border-bottom: 1px solid var(--chat-border-light);
+  backdrop-filter: blur(12px);
+  transition: background var(--transition), border-color var(--transition);
+}
+html.dark section > div:first-child {
+  background: rgba(15, 15, 25, 0.75);
+  border-color: var(--chat-border-dark);
+}
+
+/* ===========================
+   Messages Area
+   =========================== */
+section .flex-1 {
+  background: var(--chat-bg-light);
+  transition: background var(--transition);
+}
+html.dark section .flex-1 { background: var(--chat-bg-dark); }
+
+/* Scrollbars */
+section .flex-1::-webkit-scrollbar { width: 8px; }
+section .flex-1::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 999px;
+}
+html.dark section .flex-1::-webkit-scrollbar-thumb { background: rgba(157, 134, 255, 0.25); }
+
+/* ===========================
+   Message Bubbles
+   =========================== */
+.message-in {
+  background: #ffffff;
+  color: var(--chat-text-primary-light);
+  border: 1px solid var(--chat-border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+  transition: background var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.message-out {
+  background: var(--chat-accent-light);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 3px 8px rgba(0, 122, 255, 0.25);
+  transition: background var(--transition), box-shadow var(--transition);
+}
+html.dark .message-in {
+  background: var(--chat-surface-dark);
+  color: var(--chat-text-primary-dark);
+  border-color: var(--chat-border-dark);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+html.dark .message-out {
+  background: var(--chat-accent-dark);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(157, 134, 255, 0.3);
+}
+
+/* Small glow animation when sending */
+@keyframes sendGlow {
+  0% { box-shadow: 0 0 0 rgba(99,102,241,0.0); }
+  50% { box-shadow: 0 0 10px rgba(99,102,241,0.6); }
+  100% { box-shadow: 0 0 0 rgba(99,102,241,0.0); }
+}
+.sent { animation: sendGlow 0.6s ease-out; }
+
+/* ===========================
+   Message Input
+   =========================== */
+.chat-input {
+  background: rgba(255, 255, 255, 0.9);
+  border-top: 1px solid var(--chat-border-light);
+  backdrop-filter: blur(12px);
+  transition: background var(--transition), border-color var(--transition);
+}
+html.dark .chat-input {
+  background: rgba(15, 15, 25, 0.85);
+  border-color: var(--chat-border-dark);
+}
+
+/* Input field */
+.chat-input input {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--chat-border-light);
+  background: #f9fbfe;
+  color: var(--chat-text-primary-light);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.chat-input input:focus {
+  border-color: #00aaff;
+  box-shadow: 0 0 0 2px rgba(0, 120, 215, 0.25);
+}
+html.dark .chat-input input {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--chat-border-dark);
+  color: var(--chat-text-primary-dark);
+}
+html.dark .chat-input input:focus {
+  border-color: #9d86ff;
+  box-shadow: 0 0 0 2px rgba(157, 134, 255, 0.3);
+}
+
+/* Send Button */
+.chat-send-btn {
+  background: var(--chat-accent-light);
+  border-radius: var(--radius-md);
+  box-shadow: 0 3px 10px rgba(0, 122, 255, 0.25);
+  transition: filter var(--transition), transform .15s ease;
+}
+.chat-send-btn:hover { filter: brightness(1.15); }
+.chat-send-btn:active { transform: translateY(1px); }
+html.dark .chat-send-btn {
+  background: var(--chat-accent-dark);
+  box-shadow: 0 0 15px rgba(157, 134, 255, 0.4);
+}
+html.dark .chat-send-btn:hover { filter: brightness(1.2); }
+
+/* ===========================
+   Typing Indicator
+   =========================== */
+.typing { display: inline-flex; gap: 4px; align-items: center; }
+.typing span {
+  width: 6px; height: 6px; border-radius: 999px;
+  background: #0078d7; animation: blink 1.2s infinite ease-in-out;
+}
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+html.dark .typing span { background: #9d86ff; }
+
+/* ===========================
+   Profile Popover (Topbar)
+   =========================== */
+
+/* Card surface (pulling from theme tokens) */
+#profile-menu > div {
+  background: var(--chat-surface-light);
+  border: 1px solid var(--chat-border-light);
+  backdrop-filter: blur(10px);
+}
+html.dark #profile-menu > div {
+  background: var(--chat-surface-dark);
+  border-color: var(--chat-border-dark);
+}
+
+/* Arrow matches surface */
+#profile-menu > div > .rotate-45 {
+  background: var(--chat-surface-light);
+  border-color: var(--chat-border-light);
+}
+html.dark #profile-menu > div > .rotate-45 {
+  background: var(--chat-surface-dark);
+  border-color: var(--chat-border-dark);
+}
+
+/* Open animation */
+#profile-menu:not(.hidden) > div {
+  animation: menuPop .16s ease-out;
+  transform-origin: top right;
+}
+@keyframes menuPop {
+  from { opacity: 0; transform: translateY(-4px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+/* Menu items hover/focus polish */
+#profile-menu a,
+#profile-menu button[role="menuitem"] {
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+#profile-menu a:focus-visible,
+#profile-menu button[role="menuitem"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(99,102,241,.35);
+  border-radius: 0.75rem;
+}
+
+/* Menu scrollbars (if list grows) */
+#profile-menu ul::-webkit-scrollbar { width: 8px; }
+#profile-menu ul::-webkit-scrollbar-thumb { background: rgba(0,0,0,.12); border-radius: 999px; }
+html.dark #profile-menu ul::-webkit-scrollbar-thumb { background: rgba(157,134,255,.25); }
+
+/* Presence dot subtle pulse when Online */
+#my-presence {
+  transition: background var(--transition), box-shadow var(--transition);
+}
+@keyframes pulseRing {
+  0%   { box-shadow: 0 0 0 0 rgba(16,185,129,0.35); }
+  70%  { box-shadow: 0 0 0 8px rgba(16,185,129,0); }
+  100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+}
+/* Only animate if visible and Online (default) */
+html:not(.reduce-motion) #my-presence { animation: pulseRing 2.2s ease-out infinite; }
+
+/* ===========================
+   Status Buttons (Online / Busy / Invisible)
+   =========================== */
+.status-btn {
+  border: 1px solid transparent;
+  transition: background var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition), transform .12s ease;
+}
+.status-btn:hover { box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+.status-btn:active { transform: translateY(1px); }
+
+/* Pressed states override (works with aria-pressed set from JS) */
+.status-btn[aria-pressed="true"][data-status="online"]   { background: #10b981; color: #fff; border-color: #10b981; }
+.status-btn[aria-pressed="true"][data-status="busy"]     { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+.status-btn[aria-pressed="true"][data-status="invisible"]{ background: #52525b; color: #fff; border-color: #52525b; }
+
+/* ===========================
+   Animations / Smoothness
+   =========================== */
+.fade-up { animation: fadeUp 0.4s ease-out forwards; opacity: 0; transform: translateY(10px); }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  html { scroll-behavior: auto !important; }
+  html.reduce-motion #my-presence { animation: none !important; }
+}

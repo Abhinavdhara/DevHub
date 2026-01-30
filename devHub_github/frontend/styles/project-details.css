@@ -1,0 +1,165 @@
+/* ---------------------------------------------------
+   DevHub Project Details Page Styles
+   Light Mode: Skype Aesthetic
+   Dark Mode: Gamma Aesthetic
+--------------------------------------------------- */
+
+body {
+  font-family: "Inter", sans-serif;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+
+/* ---------- Headings ---------- */
+h1,
+h2 {
+  background: linear-gradient(90deg, #0078d7, #00aaff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+body.dark h1,
+body.dark h2 {
+  background: linear-gradient(90deg, #9d86ff, #6d6aff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Sections ---------- */
+section {
+  transition: all 0.4s ease;
+  backdrop-filter: blur(18px);
+  border-radius: 16px;
+}
+section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 120, 215, 0.08);
+}
+body.dark section:hover {
+  box-shadow: 0 8px 25px rgba(157, 134, 255, 0.12);
+}
+
+/* ---------- Project Tags ---------- */
+section span.px-3 {
+  transition: all 0.25s ease;
+}
+section span.px-3:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+/* ---------- Repository Button ---------- */
+a.bg-gradient-to-br {
+  box-shadow: 0 0 20px rgba(0, 120, 215, 0.25);
+  transition: all 0.3s ease;
+}
+a.bg-gradient-to-br:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(0, 120, 215, 0.3);
+}
+body.dark a.bg-gradient-to-br {
+  box-shadow: 0 0 25px rgba(157, 134, 255, 0.25);
+}
+body.dark a.bg-gradient-to-br:hover {
+  box-shadow: 0 0 35px rgba(157, 134, 255, 0.35);
+}
+
+/* ---------- About Section ---------- */
+section p {
+  line-height: 1.7;
+  font-size: 0.98rem;
+  color: #333;
+}
+body.dark section p {
+  color: #d4d4e0;
+}
+
+/* ---------- Contributors ---------- */
+section .flex.items-center img {
+  transition: all 0.3s ease;
+}
+section .flex.items-center img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0, 120, 215, 0.2);
+}
+body.dark section .flex.items-center img:hover {
+  box-shadow: 0 0 20px rgba(157, 134, 255, 0.25);
+}
+
+/* Contributor name hover */
+section .flex.items-center h4 {
+  transition: color 0.3s ease;
+}
+section .flex.items-center:hover h4 {
+  color: #0078d7;
+}
+body.dark section .flex.items-center:hover h4 {
+  color: #9d86ff;
+}
+
+/* ---------- Roadmap ---------- */
+ul li {
+  transition: all 0.3s ease;
+}
+ul li:hover {
+  transform: translateX(5px);
+  color: #0078d7;
+}
+body.dark ul li:hover {
+  color: #9d86ff;
+}
+ul li span.w-3 {
+  transition: transform 0.3s ease;
+}
+ul li:hover span.w-3 {
+  transform: scale(1.2);
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cdd9e8;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0078d7;
+}
+body.dark ::-webkit-scrollbar-thumb {
+  background: rgba(157, 134, 255, 0.25);
+}
+body.dark ::-webkit-scrollbar-thumb:hover {
+  background: #9d86ff;
+}
+
+/* ---------- Animations ---------- */
+main {
+  animation: fadeUp 0.6s ease-out;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Responsive Adjustments ---------- */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.4rem;
+  }
+  h2 {
+    font-size: 1.1rem;
+  }
+  section {
+    padding: 1.5rem;
+  }
+}

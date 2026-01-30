@@ -1,0 +1,223 @@
+
+    /* ---------------------------------------------------
+        DevHub Find Developers Page
+        Light Mode: Skype | Dark Mode: Gamma
+    --------------------------------------------------- */
+
+    :root {
+    --brand-light: #0078d7;
+    --brand-dark: #9d86ff;
+    }
+
+    body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background: #f8fafc;
+    color: #1f2937;
+    transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    html.dark body {
+    background: #0b0b15;
+    color: #f0f0ff;
+    }
+
+    main {
+    max-width: 1100px;
+    margin: 2.5rem auto;
+    padding: 1rem;
+    }
+
+    h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    -webkit-background-clip: text;
+    color: transparent;
+    }
+
+    /* Search bar */
+    .search-box {
+    position: relative;
+    max-width: 450px;
+    margin: 0 auto 1.8rem auto;
+    }
+
+    .search-box input {
+    width: 100%;
+    padding: 0.8rem 1rem 0.8rem 2.6rem;
+    border-radius: 12px;
+    border: 1px solid #dbe7f5;
+    background: #f9fbff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+    }
+
+    .search-box input:focus {
+    border-color: var(--brand-light);
+    box-shadow: 0 0 6px rgba(0, 120, 215, 0.2);
+    }
+
+    html.dark .search-box input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #f0f0ff;
+    }
+
+    .search-box svg {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    stroke: #6b7280;
+    }
+
+    html.dark .search-box svg {
+    stroke: #a3a3c9;
+    }
+
+    /* Filter tags */
+    .filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    }
+
+    .filter {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+    border-radius: 20px;
+    background: #f1f5f9;
+    border: 1px solid #dbe7f5;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    }
+
+    .filter:hover,
+    .filter.active {
+    background: linear-gradient(135deg, #0078d7, #00aaff);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 2px 8px rgba(0, 120, 215, 0.2);
+    }
+
+    html.dark .filter {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ccccee;
+    }
+
+    html.dark .filter:hover,
+    html.dark .filter.active {
+    background: linear-gradient(135deg, #6d6aff, #9d86ff);
+    color: white;
+    box-shadow: 0 0 10px rgba(157, 134, 255, 0.25);
+    }
+
+    /* Developer grid */
+    .dev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    }
+
+    .dev-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 1.25rem;
+    border: 1px solid #e5e7eb;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .dev-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 120, 215, 0.15);
+    }
+
+    html.dark .dev-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 15px rgba(157, 134, 255, 0.1);
+    }
+
+    html.dark .dev-card:hover {
+    box-shadow: 0 0 20px rgba(157, 134, 255, 0.25);
+    }
+
+    .dev-card img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #dbe7f5;
+    }
+
+    html.dark .dev-card img {
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dev-card h3 {
+    margin-top: 0.75rem;
+    margin-bottom: 0.25rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    }
+
+    .dev-card p {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-bottom: 0.75rem;
+    }
+
+    html.dark .dev-card p {
+    color: #a3a3c9;
+    }
+
+    .skills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.9rem;
+    }
+
+    .skill {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.6rem;
+    background: #eef4ff;
+    color: #0078d7;
+    border-radius: 8px;
+    }
+
+    html.dark .skill {
+    background: rgba(157, 134, 255, 0.15);
+    color: #c4b8ff;
+    }
+
+    .btn-connect {
+    background: linear-gradient(135deg, #0078d7, #00aaff);
+    border: none;
+    color: #fff;
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    }
+
+    .btn-connect:hover {
+    filter: brightness(1.1);
+    }
+
+    html.dark .btn-connect {
+    background: linear-gradient(135deg, #6d6aff, #9d86ff);
+    }

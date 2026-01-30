@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevHub • Edit Profile</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            boxShadow: {
+              glow: "0 0 20px rgba(99,102,241,0.3)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Global Theme -->
+    <link rel="stylesheet" href="styles/devhub-theme.css" />
+    <link rel="stylesheet" href="styles/edit-profile.css" />
+  </head>
+
+  <body
+    class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-[Inter] min-h-screen transition-colors duration-300"
+  >
+    <!-- NAVBAR -->
+    <header
+      class="sticky top-0 z-40 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70"
+    >
+      <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
+        <a
+          href="index.html"
+          class="flex items-center gap-2 font-semibold text-xl bg-gradient-to-br from-indigo-500 to-violet-600 bg-clip-text text-transparent"
+        >
+          <div
+            class="h-8 w-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold text-sm shadow-glow"
+          >
+            { }
+          </div>
+          DevHub
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="index.html" class="hover:text-indigo-600 dark:hover:text-violet-400">Home</a>
+          <a href="forum.html" class="hover:text-indigo-600 dark:hover:text-violet-400">Forum</a>
+          <a href="projects.html" class="hover:text-indigo-600 dark:hover:text-violet-400">Projects</a>
+          <a href="events.html" class="hover:text-indigo-600 dark:hover:text-violet-400">Events</a>
+          <a href="chat.html" class="hover:text-indigo-600 dark:hover:text-violet-400">Chat</a>
+        </nav>
+
+        <!-- Theme toggle -->
+        <button
+          id="theme-toggle"
+          class="rounded-xl border border-zinc-200 bg-zinc-100 p-2 hover:bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+          aria-label="Toggle theme"
+        >
+          <svg
+            id="icon-sun"
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 text-zinc-700 dark:hidden"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707"
+            />
+            <circle cx="12" cy="12" r="4" />
+          </svg>
+          <svg
+            id="icon-moon"
+            xmlns="http://www.w3.org/2000/svg"
+            class="hidden h-5 w-5 text-zinc-300 dark:block"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="max-w-5xl mx-auto px-4 py-10 space-y-8">
+      <section
+        class="bg-white/70 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-8 shadow-sm backdrop-blur-md transition"
+      >
+        <h1 class="text-2xl font-semibold mb-6">Edit Profile</h1>
+
+        <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Left Column -->
+          <div class="space-y-5">
+            <!-- Avatar -->
+            <div class="flex items-center gap-4">
+              <img
+                src="assets/avatars/user1.png"
+                alt="Avatar"
+                class="h-20 w-20 rounded-full border-4 border-indigo-500 shadow-glow object-cover"
+              />
+              <button
+                type="button"
+                class="text-sm font-medium text-indigo-600 dark:text-violet-400 hover:underline"
+              >
+                Change Avatar
+              </button>
+            </div>
+
+            <!-- Name -->
+            <div>
+              <label class="block text-sm font-medium mb-1">Full Name</label>
+              <input
+                type="text"
+                placeholder="Sarah Parker"
+                class="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition"
+              />
+            </div>
+
+            <!-- Title -->
+            <div>
+              <label class="block text-sm font-medium mb-1">Title / Role</label>
+              <input
+                type="text"
+                placeholder="Full Stack Developer | MERN"
+                class="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition"
+              />
+            </div>
+
+            <!-- Bio -->
+            <div>
+              <label class="block text-sm font-medium mb-1">Bio</label>
+              <textarea
+                rows="4"
+                placeholder="Tell us a bit about yourself..."
+                class="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-4 py-2 text-sm resize-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="space-y-5">
+            <!-- Skills -->
+            <div>
+              <label class="block text-sm font-medium mb-1">Skills</label>
+              <input
+                type="text"
+                placeholder="e.g. React, Node.js, MongoDB"
+                class="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition"
+              />
+              <p class="text-xs text-zinc-500 mt-1">
+                Separate each skill with a comma.
+              </p>
+            </div>
+
+            <!-- Social Links -->
+            <div>
+              <label class="block text-sm font-medium mb-1">GitHub</label>
+              <input
+                type="url"
+                placeholder="https://github.com/username"
+                class="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium mb-1">LinkedIn</label>
+              <input
+                type="url"
+                placeholder="https://linkedin.com/in/username"
+                class="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium mb-1">Portfolio / Website</label>
+              <input
+                type="url"
+                placeholder="https://yourportfolio.com"
+                class="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition"
+              />
+            </div>
+
+            <!-- Submit -->
+            <div class="pt-4">
+              <button
+                type="submit"
+                class="w-full bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-medium py-2 rounded-xl hover:brightness-110 transition shadow-glow"
+              >
+                Save Changes
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Script -->
+    <script>
+      const html = document.documentElement;
+      const saved = localStorage.getItem("theme");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && systemDark)) html.classList.add("dark");
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        html.classList.toggle("dark");
+        localStorage.setItem("theme", html.classList.contains("dark") ? "dark" : "light");
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,228 @@
+<style>
+    /* ---------------------------------------------------
+   DevHub Footer Styles
+   Light Mode: Skype Aesthetic
+   Dark Mode: Gamma Aesthetic
+--------------------------------------------------- */
+
+/* Basic layout */
+footer {
+  font-family: "Inter", sans-serif;
+  transition: background 0.4s ease, color 0.4s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(16px);
+}
+
+/* Backgrounds */
+body:not(.dark) footer {
+  background: linear-gradient(145deg, #f9fbff 0%, #eef4fb 100%);
+  color: #1f2937;
+}
+body.dark footer {
+  background: radial-gradient(circle at 20% 20%, #0b0b15 0%, #121225 100%);
+  color: #f1f1ff;
+}
+
+/* Text and titles */
+footer h3,
+footer h4 {
+  font-weight: 600;
+  color: #1f2937;
+}
+body.dark footer h3,
+body.dark footer h4 {
+  color: #f5f5ff;
+}
+
+footer p,
+footer li,
+footer a {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  transition: all 0.25s ease;
+}
+
+/* Hover effects */
+footer a:hover {
+  color: #0078d7;
+  text-shadow: 0 0 6px rgba(0, 120, 215, 0.25);
+}
+body.dark footer a:hover {
+  color: #9d86ff;
+  text-shadow: 0 0 8px rgba(157, 134, 255, 0.35);
+}
+
+/* Footer brand logo glow */
+footer .shadow-glow {
+  transition: all 0.3s ease;
+}
+footer .shadow-glow:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0, 120, 215, 0.35);
+}
+body.dark footer .shadow-glow:hover {
+  box-shadow: 0 0 20px rgba(157, 134, 255, 0.4);
+}
+
+/* List styling */
+footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+footer li {
+  transition: transform 0.25s ease;
+}
+footer li:hover {
+  transform: translateX(4px);
+}
+
+/* Social icons */
+footer img {
+  transition: all 0.3s ease;
+  opacity: 0.85;
+  cursor: pointer;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+}
+footer img:hover {
+  transform: scale(1.15);
+  opacity: 1;
+  filter: drop-shadow(0 0 10px rgba(0, 120, 215, 0.25));
+}
+body.dark footer img:hover {
+  filter: drop-shadow(0 0 12px rgba(157, 134, 255, 0.35));
+}
+
+/* Border and separators */
+footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+body.dark footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Copyright line */
+footer div:last-child {
+  font-size: 0.8rem;
+  letter-spacing: 0.3px;
+  background: rgba(255, 255, 255, 0.25);
+  color: #6b7280;
+}
+body.dark footer div:last-child {
+  background: rgba(255, 255, 255, 0.05);
+  color: #a3a3c9;
+}
+footer div:last-child span {
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+footer div:last-child span:hover {
+  color: #0078d7;
+}
+body.dark footer div:last-child span:hover {
+  color: #9d86ff;
+}
+
+/* Smooth entrance animation */
+footer {
+  animation: fadeSlideUp 0.8s ease;
+}
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  footer .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+@media (max-width: 480px) {
+  footer .grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  footer img {
+    margin: 0 auto;
+  }
+}
+
+</style>
+
+<footer
+  class="mt-20 border-t border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md transition"
+>
+  <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 text-sm">
+    <!-- Brand Info -->
+    <div>
+      <div class="flex items-center gap-2 mb-3">
+        <div
+          class="h-8 w-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold text-sm shadow-glow"
+        >
+          { }
+        </div>
+        <h3 class="font-semibold text-lg bg-gradient-to-br from-indigo-500 to-violet-600 bg-clip-text text-transparent">
+          DevHub
+        </h3>
+      </div>
+      <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        A community platform for developers to connect, learn, and build together — from discussions to projects and hackathons.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h4 class="font-semibold mb-3 text-zinc-700 dark:text-zinc-200">Quick Links</h4>
+      <ul class="space-y-2">
+        <li><a href="forum.html" class="hover:text-indigo-600 dark:hover:text-violet-400 transition">Forum</a></li>
+        <li><a href="projects.html" class="hover:text-indigo-600 dark:hover:text-violet-400 transition">Projects</a></li>
+        <li><a href="events.html" class="hover:text-indigo-600 dark:hover:text-violet-400 transition">Events</a></li>
+        <li><a href="blogs.html" class="hover:text-indigo-600 dark:hover:text-violet-400 transition">Blogs</a></li>
+      </ul>
+    </div>
+
+    <!-- Resources -->
+    <div>
+      <h4 class="font-semibold mb-3 text-zinc-700 dark:text-zinc-200">Resources</h4>
+      <ul class="space-y-2">
+        <li><a href="#" class="hover:text-indigo-600 dark:hover:text-violet-400 transition">About</a></li>
+        <li><a href="#" class="hover:text-indigo-600 dark:hover:text-violet-400 transition">Support</a></li>
+        <li><a href="#" class="hover:text-indigo-600 dark:hover:text-violet-400 transition">Privacy Policy</a></li>
+        <li><a href="#" class="hover:text-indigo-600 dark:hover:text-violet-400 transition">Terms</a></li>
+      </ul>
+    </div>
+
+    <!-- Social Links -->
+    <div>
+      <h4 class="font-semibold mb-3 text-zinc-700 dark:text-zinc-200">Connect</h4>
+      <div class="flex items-center gap-4">
+        <a href="#" class="hover:scale-110 transition">
+          <img src="assets/icons/github.svg" alt="GitHub" class="w-5 h-5 opacity-80 hover:opacity-100 dark:invert" />
+        </a>
+        <a href="#" class="hover:scale-110 transition">
+          <img src="assets/icons/linkedin.svg" alt="LinkedIn" class="w-5 h-5 opacity-80 hover:opacity-100 dark:invert" />
+        </a>
+        <a href="#" class="hover:scale-110 transition">
+          <img src="assets/icons/twitter.svg" alt="Twitter" class="w-5 h-5 opacity-80 hover:opacity-100 dark:invert" />
+        </a>
+        <a href="#" class="hover:scale-110 transition">
+          <img src="assets/icons/youtube.svg" alt="YouTube" class="w-5 h-5 opacity-80 hover:opacity-100 dark:invert" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom line -->
+  <div
+    class="border-t border-zinc-200 dark:border-zinc-800 py-4 text-center text-xs text-zinc-500 dark:text-zinc-400"
+  >
+    © 2025 <span class="font-semibold text-indigo-600 dark:text-violet-400">DevHub</span>. Built for developers, by developers.
+  </div>
+</footer>

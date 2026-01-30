@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevHub • Find Developers</title>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles/find-developers.css">
+  </head>
+
+  <body>
+    <header id="navbar-placeholder"></header>
+
+    <main>
+      <h1>Find Developers</h1>
+
+      <!-- Search Bar -->
+      <div class="search-box">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M21 21l-4.35-4.35M16.65 11.25A5.4 5.4 0 1 1 6 11.25a5.4 5.4 0 0 1 10.65 0z"
+          />
+        </svg>
+        <input type="text" placeholder="Search by name or skills..." />
+      </div>
+
+      <!-- Filter Tags -->
+      <div class="filters">
+        <div class="filter active">All</div>
+        <div class="filter">Frontend</div>
+        <div class="filter">Backend</div>
+        <div class="filter">AI & ML</div>
+        <div class="filter">Cybersecurity</div>
+        <div class="filter">DevOps</div>
+        <div class="filter">Mobile</div>
+      </div>
+
+      <!-- Developer Cards -->
+      <div class="dev-grid">
+        <div class="dev-card">
+          <img src="https://randomuser.me/api/portraits/men/20.jpg" alt="User" />
+          <h3>@dev_akash</h3>
+          <p>Full Stack Developer • Chennai</p>
+          <div class="skills">
+            <span class="skill">React</span>
+            <span class="skill">Node.js</span>
+            <span class="skill">MongoDB</span>
+          </div>
+          <button class="btn-connect">Connect</button>
+        </div>
+
+        <div class="dev-card">
+          <img src="https://randomuser.me/api/portraits/women/37.jpg" alt="User" />
+          <h3>@nisha_ai</h3>
+          <p>Machine Learning Engineer • Pune</p>
+          <div class="skills">
+            <span class="skill">Python</span>
+            <span class="skill">TensorFlow</span>
+            <span class="skill">NLP</span>
+          </div>
+          <button class="btn-connect">Connect</button>
+        </div>
+
+        <div class="dev-card">
+          <img src="https://randomuser.me/api/portraits/men/41.jpg" alt="User" />
+          <h3>@raj_cyber</h3>
+          <p>Cybersecurity Analyst • Hyderabad</p>
+          <div class="skills">
+            <span class="skill">Network Security</span>
+            <span class="skill">Ethical Hacking</span>
+          </div>
+          <button class="btn-connect">Connect</button>
+        </div>
+      </div>
+    </main>
+
+    <footer id="footer-placeholder"></footer>
+
+    <script>
+      // Filter Interaction
+      const filters = document.querySelectorAll(".filter");
+      filters.forEach((filter) =>
+        filter.addEventListener("click", () => {
+          filters.forEach((f) => f.classList.remove("active"));
+          filter.classList.add("active");
+        })
+      );
+    </script>
+    <script src="./js/find-developers.js"></script>
+  </body>
+</html>

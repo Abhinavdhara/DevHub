@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevHub • Developer Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            boxShadow: {
+              glow: "0 0 20px rgba(99,102,241,0.3)",
+            },
+          },
+        },
+      };
+    </script>
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/devhub-theme.css" />
+
+    <style>
+      /* ---------------------------------------------------
+         DevHub Developer Profile (Enhanced)
+         Light Mode: Skype | Dark Mode: Gamma
+      --------------------------------------------------- */
+
+      :root {
+        --brand-light: #0078d7;
+        --brand-dark: #9d86ff;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        background: #f8fafc;
+        color: #1f2937;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+
+      html.dark body {
+        background: #0b0b15;
+        color: #f0f0ff;
+      }
+
+      main {
+        max-width: 1000px;
+        margin: 3rem auto;
+        padding: 1rem;
+      }
+
+      /* Profile Header */
+      .profile-header {
+        background: linear-gradient(135deg, #0078d7, #00aaff);
+        border-radius: 20px;
+        padding: 2.5rem 2rem;
+        color: #fff;
+        position: relative;
+        box-shadow: 0 8px 25px rgba(0, 120, 215, 0.25);
+      }
+
+      html.dark .profile-header {
+        background: linear-gradient(135deg, #6d6aff, #9d86ff);
+        box-shadow: 0 0 25px rgba(157, 134, 255, 0.3);
+      }
+
+      .profile-header-content {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .profile-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      }
+
+      .profile-info {
+        flex: 1;
+      }
+
+      .profile-info h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .profile-info h2 {
+        font-size: 1rem;
+        font-weight: 500;
+        opacity: 0.9;
+        margin-top: 0.3rem;
+      }
+
+      .profile-info p {
+        margin-top: 0.6rem;
+        font-size: 0.95rem;
+        opacity: 0.85;
+      }
+
+      .action-buttons {
+        margin-top: 1.2rem;
+        display: flex;
+        gap: 0.6rem;
+      }
+
+      .btn {
+        border: none;
+        border-radius: 10px;
+        padding: 0.6rem 1.2rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+
+      .btn-connect {
+        background: #fff;
+        color: #0078d7;
+      }
+
+      .btn-connect:hover {
+        background: #f1f5f9;
+      }
+
+      .btn-message {
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+      }
+
+      .btn-message:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      /* Profile Stats */
+      .profile-stats {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 1.5rem;
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 1rem 0;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      html.dark .profile-stats {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 15px rgba(157, 134, 255, 0.1);
+      }
+
+      .stat {
+        text-align: center;
+      }
+
+      .stat-number {
+        display: block;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--brand-light);
+      }
+
+      html.dark .stat-number {
+        color: var(--brand-dark);
+      }
+
+      .stat-label {
+        font-size: 0.85rem;
+        opacity: 0.8;
+      }
+
+      /* Section titles */
+      h3 {
+        margin-top: 2rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+        border-bottom: 2px solid rgba(0, 0, 0, 0.08);
+        padding-bottom: 0.5rem;
+      }
+
+      html.dark h3 {
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* About */
+      .about {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-top: 1rem;
+      }
+
+      /* Skills */
+      .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .skill {
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        background: #eef4ff;
+        color: #0078d7;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+
+      html.dark .skill {
+        background: rgba(157, 134, 255, 0.15);
+        color: #c4b8ff;
+      }
+
+      /* Experience & Education */
+      .exp-item,
+      .edu-item {
+        margin-top: 1rem;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 1rem;
+        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+        transition: all 0.25s ease;
+      }
+
+      html.dark .exp-item,
+      html.dark .edu-item {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 15px rgba(157, 134, 255, 0.08);
+      }
+
+      .exp-item h4,
+      .edu-item h4 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+      }
+
+      .exp-item span,
+      .edu-item span {
+        font-size: 0.85rem;
+        color: #6b7280;
+      }
+
+      html.dark .exp-item span,
+      html.dark .edu-item span {
+        color: #a3a3c9;
+      }
+
+      .exp-item p {
+        margin-top: 0.4rem;
+        font-size: 0.9rem;
+        color: #4b5563;
+      }
+
+      html.dark .exp-item p {
+        color: #b8b8df;
+      }
+
+      /* Projects */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.2rem;
+        margin-top: 1.2rem;
+      }
+
+      .project-card {
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid #e5e7eb;
+        padding: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      html.dark .project-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 15px rgba(157, 134, 255, 0.1);
+      }
+
+      .project-card h4 {
+        margin: 0 0 0.3rem 0;
+        font-size: 1rem;
+        font-weight: 600;
+      }
+
+      .project-card p {
+        font-size: 0.85rem;
+        color: #6b7280;
+      }
+
+      html.dark .project-card p {
+        color: #a3a3c9;
+      }
+
+      /* Achievements */
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .badge {
+        background: linear-gradient(135deg, #0078d7, #00aaff);
+        color: #fff;
+        border-radius: 8px;
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        box-shadow: 0 2px 8px rgba(0, 120, 215, 0.2);
+      }
+
+      html.dark .badge {
+        background: linear-gradient(135deg, #6d6aff, #9d86ff);
+        box-shadow: 0 2px 8px rgba(157, 134, 255, 0.25);
+      }
+
+      /* Endorsements */
+      .endorsement-card {
+        margin-top: 1rem;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 1rem;
+        font-style: italic;
+        color: #374151;
+      }
+
+      html.dark .endorsement-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #ccccee;
+      }
+
+      .endorsement-card span {
+        display: block;
+        margin-top: 0.5rem;
+        font-size: 0.85rem;
+        opacity: 0.8;
+        text-align: right;
+      }
+
+      /* Social Links */
+      .social-links {
+        margin-top: 1.5rem;
+        display: flex;
+        gap: 1rem;
+      }
+
+      .social-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #f1f5f9;
+        transition: all 0.25s ease;
+      }
+
+      .social-links a:hover {
+        background: var(--brand-light);
+      }
+
+      .social-links img {
+        width: 18px;
+        height: 18px;
+      }
+
+      html.dark .social-links a {
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      html.dark .social-links a:hover {
+        background: var(--brand-dark);
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        .profile-header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .action-buttons {
+          justify-content: center;
+        }
+
+        .profile-stats {
+          flex-wrap: wrap;
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header
+      class="sticky top-0 z-40 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70"
+    >
+      <div
+        class="max-w-7xl mx-auto flex items-center justify-between px-4 py-3"
+      >
+        <a
+          href="index.html"
+          class="flex items-center gap-2 font-semibold text-xl bg-gradient-to-br from-indigo-500 to-violet-600 bg-clip-text text-transparent"
+        >
+          <div
+            class="h-8 w-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold text-sm shadow-glow"
+          >
+            { }
+          </div>
+          DevHub
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="index.html" class="hover:text-indigo-600 dark:hover:text-violet-400">Home</a>
+          <a href="forum.html" class="hover:text-indigo-600 dark:hover:text-violet-400">Forum</a>
+          <a href="projects.html" class="text-indigo-600 dark:text-violet-400 font-semibold">Projects</a>
+          <a href="events.html" class="hover:text-indigo-600 dark:hover:text-violet-400">Events</a>
+          <a href="chat.html" class="hover:text-indigo-600 dark:hover:text-violet-400">Chat</a>
+        </nav>
+
+        <!-- Theme toggle -->
+        <button
+          id="theme-toggle"
+          class="rounded-xl border border-zinc-200 bg-zinc-100 p-2 hover:bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+          aria-label="Toggle theme"
+        >
+          <svg
+            id="icon-sun"
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 text-zinc-700 dark:hidden"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707"
+            />
+            <circle cx="12" cy="12" r="4" />
+          </svg>
+          <svg
+            id="icon-moon"
+            xmlns="http://www.w3.org/2000/svg"
+            class="hidden h-5 w-5 text-zinc-300 dark:block"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Profile Header -->
+      <section class="profile-header">
+        <div class="profile-header-content">
+          <img
+            src="https://randomuser.me/api/portraits/men/21.jpg"
+            alt="Profile Avatar"
+            class="profile-avatar"
+          />
+          <div class="profile-info">
+            <h1>Rohan Sharma</h1>
+            <h2>@rohan-dev • Full Stack Developer</h2>
+            <p>Bengaluru, India</p>
+            <div class="action-buttons">
+              <button class="btn btn-connect">Connect</button>
+              <button class="btn btn-message">Message</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section class="profile-stats">
+        <div class="stat">
+          <span class="stat-number">128</span>
+          <span class="stat-label">Followers</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">102</span>
+          <span class="stat-label">Following</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">12</span>
+          <span class="stat-label">Projects</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">34</span>
+          <span class="stat-label">Posts</span>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section>
+        <h3>About</h3>
+        <div class="about">
+          Passionate developer with 3+ years of experience in building full-stack
+          applications using the MERN stack. Loves clean UI, scalable backend
+          systems, and hackathon challenges.
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section>
+        <h3>Skills</h3>
+        <div class="skills">
+          <div class="skill">React</div>
+          <div class="skill">Node.js</div>
+          <div class="skill">MongoDB</div>
+          <div class="skill">Express</div>
+          <div class="skill">WebSockets</div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section>
+        <h3>Experience</h3>
+        <div class="exp-item">
+          <h4>Software Engineer – TechVerse</h4>
+          <span>Jan 2023 – Present</span>
+          <p>
+            Building scalable backend APIs and integrating WebSocket-based chat modules.
+          </p>
+        </div>
+        <div class="exp-item">
+          <h4>Intern – DevFusion Labs</h4>
+          <span>May 2022 – Nov 2022</span>
+          <p>
+            Developed internal developer tools and CI/CD automation scripts.
+          </p>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section>
+        <h3>Education</h3>
+        <div class="edu-item">
+          <h4>B.Tech in Computer Science</h4>
+          <span>National Institute of Technology, Surat</span><br />
+          <span>2019 – 2023</span>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section>
+        <h3>Projects</h3>
+        <div class="projects-grid">
+          <div class="project-card">
+            <h4>ChatSphere</h4>
+            <p>Real-time chat platform using WebSockets, Redis, and Node.js.</p>
+          </div>
+
+          <div class="project-card">
+            <h4>DevNotes</h4>
+            <p>Collaborative Markdown editor for developers.</p>
+          </div>
+
+          <div class="project-card">
+            <h4>Hackify</h4>
+            <p>Hackathon project management and event platform.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Achievements -->
+      <section>
+        <h3>Achievements</h3>
+        <div class="badges">
+          <div class="badge">🏆 Hackathon Winner 2024</div>
+          <div class="badge">💻 100+ Commits</div>
+          <div class="badge">🔥 Active Contributor</div>
+        </div>
+      </section>
+
+      <!-- Endorsements -->
+      <section>
+        <h3>Endorsements</h3>
+        <div class="endorsement-card">
+          <p>
+            "Rohan’s backend architecture on DevHub Chat was world-class —
+            highly recommended!"
+          </p>
+          <span>- @anita_dev</span>
+        </div>
+      </section>
+
+      <!-- Social Links -->
+      <section>
+        <h3>Connect</h3>
+        <div class="social-links">
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub" /></a>
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/61/61109.png" alt="LinkedIn" /></a>
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/535/535239.png" alt="Portfolio" /></a>
+        </div>
+      </section>
+    </main>
+    <script>
+      const html = document.documentElement;
+      const saved = localStorage.getItem("theme");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && systemDark)) html.classList.add("dark");
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        html.classList.toggle("dark");
+        localStorage.setItem("theme", html.classList.contains("dark") ? "dark" : "light");
+      });
+    </script>
+    <script src="./js/developer-profile.js"></script>
+  </body>
+</html>

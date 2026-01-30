@@ -1,0 +1,225 @@
+
+    /* ---------------------------------------------------
+        DevHub Connections Page
+        Light Mode: Skype | Dark Mode: Gamma
+    --------------------------------------------------- */
+
+    :root {
+    --brand-light: #0078d7;
+    --brand-dark: #9d86ff;
+    }
+
+    body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background: #f8fafc;
+    color: #1f2937;
+    transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    html.dark body {
+    background: #0b0b15;
+    color: #f0f0ff;
+    }
+
+    main {
+    max-width: 900px;
+    margin: 2.5rem auto;
+    padding: 1rem;
+    }
+
+    h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    -webkit-background-clip: text;
+    color: transparent;
+    }
+
+    /* Search */
+    .search-box {
+    position: relative;
+    max-width: 400px;
+    margin: 0 auto 2rem auto;
+    }
+
+    .search-box input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border-radius: 12px;
+    border: 1px solid #dbe7f5;
+    background: #f9fbff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+    }
+
+    .search-box input:focus {
+    border-color: var(--brand-light);
+    box-shadow: 0 0 6px rgba(0, 120, 215, 0.2);
+    }
+
+    html.dark .search-box input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #f0f0ff;
+    }
+
+    .search-box svg {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    stroke: #6b7280;
+    }
+
+    html.dark .search-box svg {
+    stroke: #a3a3c9;
+    }
+
+    /* Connections grid */
+    .connections-grid {
+    display: grid;
+    gap: 1.2rem;
+    }
+
+    .connection-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+    }
+
+    .connection-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 120, 215, 0.1);
+    }
+
+    html.dark .connection-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 15px rgba(157, 134, 255, 0.08);
+    }
+
+    html.dark .connection-card:hover {
+    box-shadow: 0 0 20px rgba(157, 134, 255, 0.2);
+    }
+
+    /* Avatar + Info */
+    .user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    }
+
+    .user-info img {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #dbe7f5;
+    }
+
+    html.dark .user-info img {
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .user-details h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    }
+
+    .user-details p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #6b7280;
+    }
+
+    html.dark .user-details p {
+    color: #a3a3c9;
+    }
+
+    /* Actions */
+    .actions {
+    display: flex;
+    gap: 0.5rem;
+    }
+
+    .btn {
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    }
+
+    .btn-msg {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    }
+
+    .btn-msg:hover {
+    filter: brightness(1.1);
+    }
+
+    .btn-remove {
+    background: #f9fbff;
+    border: 1px solid #dbe7f5;
+    color: #374151;
+    }
+
+    .btn-remove:hover {
+    background: #e8f1fb;
+    }
+
+    html.dark .btn-remove {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #e5e5ff;
+    }
+
+    html.dark .btn-remove:hover {
+    background: rgba(157, 134, 255, 0.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+    .connection-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .actions {
+        align-self: flex-end;
+    }
+    }
+
+    .tab-btn {
+  padding: 0.6rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 10px 10px 0 0;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.25s;
+  color: #374151;
+  background: transparent;
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, #0078d7, #00aaff);
+  color: #fff;
+}
+html.dark .tab-btn.active {
+  background: linear-gradient(135deg, #6d6aff, #9d86ff);
+}

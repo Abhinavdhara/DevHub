@@ -1,0 +1,173 @@
+/* ---------------------------------------------------
+   DevHub Events Page Styles
+   Light Mode: Skype Aesthetic
+   Dark Mode: Gamma Aesthetic
+--------------------------------------------------- */
+
+body {
+  font-family: "Inter", sans-serif;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+
+/* ---------- Page Title ---------- */
+h1 {
+  font-weight: 700;
+  background: linear-gradient(90deg, #0078d7, #00aaff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  letter-spacing: -0.3px;
+}
+body.dark h1 {
+  background: linear-gradient(90deg, #9d86ff, #6d6aff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Search Input ---------- */
+input[type="text"] {
+  border-radius: 12px;
+  border: 1px solid #dbe7f5;
+  background: #f9fbff;
+  color: #dee1e9;
+  font-size: 0.95rem;
+  padding: 10px 14px;
+  transition: all 0.25s ease;
+  font-weight: 500;
+}
+input[type="text"]:hover,
+input[type="text"]:focus {
+  border-color: #0078d7;
+  box-shadow: 0 0 8px rgba(0, 120, 215, 0.25);
+}
+body.dark input[type="text"] {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f5f5ff;
+}
+body.dark input[type="text"]:hover,
+body.dark input[type="text"]:focus {
+  border-color: #9d86ff;
+  box-shadow: 0 0 10px rgba(157, 134, 255, 0.25);
+}
+
+/* ---------- Event Cards ---------- */
+.event-card {
+  transition: all 0.4s ease;
+  backdrop-filter: blur(18px);
+  border-radius: 16px;
+}
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 120, 215, 0.1);
+}
+body.dark .event-card:hover {
+  box-shadow: 0 8px 25px rgba(157, 134, 255, 0.15);
+}
+
+/* Card Titles */
+.event-card h3 {
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+.event-card h3:hover {
+  text-decoration: underline;
+  color: #0078d7;
+}
+body.dark .event-card h3:hover {
+  color: #9d86ff;
+}
+
+/* Card Descriptions */
+.event-card p {
+  line-height: 1.6;
+  font-size: 0.95rem;
+  color: #444;
+}
+body.dark .event-card p {
+  color: #d2d2e8;
+}
+
+/* Date & Location */
+.event-card div.text-sm span {
+  display: block;
+  opacity: 0.9;
+  margin-bottom: 1px;
+}
+
+/* Register Button */
+.event-card a {
+  box-shadow: 0 0 20px rgba(0, 120, 215, 0.25);
+  transition: all 0.3s ease;
+}
+.event-card a:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+  box-shadow: 0 0 25px rgba(0, 120, 215, 0.3);
+}
+body.dark .event-card a {
+  box-shadow: 0 0 25px rgba(157, 134, 255, 0.25);
+}
+body.dark .event-card a:hover {
+  box-shadow: 0 0 35px rgba(157, 134, 255, 0.4);
+}
+
+/* ---------- Animations ---------- */
+.event-card {
+  animation: fadeInUp 0.7s ease forwards;
+  opacity: 0;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Add delay for each card to create staggered effect */
+.event-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.event-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.event-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cdd9e8;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0078d7;
+}
+body.dark ::-webkit-scrollbar-thumb {
+  background: rgba(157, 134, 255, 0.25);
+}
+body.dark ::-webkit-scrollbar-thumb:hover {
+  background: #9d86ff;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.4rem;
+  }
+  input[type="text"] {
+    width: 100%;
+  }
+  .event-card {
+    padding: 1.5rem;
+  }
+}

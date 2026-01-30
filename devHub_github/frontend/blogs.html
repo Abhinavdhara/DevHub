@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevHub • Blogs</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            boxShadow: {
+              glow: "0 0 20px rgba(99,102,241,0.3)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/devhub-theme.css" />
+    <link rel="stylesheet" href="styles/blogs.css" />
+  </head>
+
+  <body
+    class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-[Inter] min-h-screen transition-colors duration-300"
+  >
+    <!-- NAVBAR -->
+    <header
+      class="sticky top-0 z-40 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70"
+    >
+      <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
+        <a
+          href="index.html"
+          class="flex items-center gap-2 font-semibold text-xl bg-gradient-to-br from-indigo-500 to-violet-600 bg-clip-text text-transparent"
+        >
+          <div
+            class="h-8 w-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold text-sm shadow-glow"
+          >
+            { }
+          </div>
+          DevHub
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="index.html" class="hover:text-indigo-600 dark:hover:text-violet-400">Home</a>
+          <a href="forum.html" class="hover:text-indigo-600 dark:hover:text-violet-400">Forum</a>
+          <a href="projects.html" class="hover:text-indigo-600 dark:hover:text-violet-400">Projects</a>
+          <a href="events.html" class="hover:text-indigo-600 dark:hover:text-violet-400">Events</a>
+          <a href="blogs.html" class="text-indigo-600 dark:text-violet-400 font-semibold">Blogs</a>
+        </nav>
+
+        <!-- Theme toggle -->
+        <button
+          id="theme-toggle"
+          class="rounded-xl border border-zinc-200 bg-zinc-100 p-2 hover:bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+          aria-label="Toggle theme"
+        >
+          <svg
+            id="icon-sun"
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 text-zinc-700 dark:hidden"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707"
+            />
+          </svg>
+          <svg
+            id="icon-moon"
+            xmlns="http://www.w3.org/2000/svg"
+            class="hidden h-5 w-5 text-zinc-300 dark:block"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-10">
+      <!-- SIDEBAR -->
+      <aside class="md:col-span-1 space-y-8">
+        <div>
+          <h3 class="font-semibold mb-3 text-sm uppercase text-zinc-600 dark:text-zinc-400 tracking-wide">Categories</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="block px-3 py-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-violet-900/40">Web Development</a></li>
+            <li><a href="#" class="block px-3 py-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-violet-900/40">AI & ML</a></li>
+            <li><a href="#" class="block px-3 py-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-violet-900/40">Cybersecurity</a></li>
+            <li><a href="#" class="block px-3 py-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-violet-900/40">Cloud</a></li>
+            <li><a href="#" class="block px-3 py-2 rounded-lg hover:bg-indigo-100 dark:hover:bg-violet-900/40">DevOps</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-semibold mb-3 text-sm uppercase text-zinc-600 dark:text-zinc-400 tracking-wide">Trending Tags</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 rounded-full text-xs font-medium hover:bg-indigo-100 dark:hover:bg-violet-900/40">#React</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 rounded-full text-xs font-medium hover:bg-indigo-100 dark:hover:bg-violet-900/40">#AI</span>
+            <span class="px-3 py-1 bg-zinc-100 dark:bg-zinc-800 rounded-full text-xs font-medium hover:bg-indigo-100 dark:hover:bg-violet-900/40">#NodeJS</span>
+          </div>
+        </div>
+
+        <button
+          class="w-full mt-6 py-3 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-medium text-sm shadow-glow hover:brightness-110 transition"
+        >
+          ✍ Write Blog
+        </button>
+      </aside>
+
+      <!-- BLOG FEED -->
+      <section class="md:col-span-3 space-y-8">
+        <!-- Featured Blog -->
+        <article
+          class="relative overflow-hidden bg-gradient-to-br from-indigo-500 to-violet-600 text-white rounded-2xl shadow-lg p-8 transition hover:shadow-glow"
+        >
+          <h2 class="text-2xl font-semibold mb-2">Mastering WebSockets in MERN Stack</h2>
+          <p class="text-sm opacity-90 mb-4">Learn how to implement real-time chat and notifications with MongoDB, Express, React, and Node.js — featuring Redis optimization.</p>
+          <a href="#" class="text-sm font-medium underline hover:opacity-80">Read Full Article →</a>
+          <span class="absolute bottom-3 right-5 text-xs opacity-70">By Sarah Parker • 8 min read</span>
+        </article>
+
+        <!-- Blog List -->
+        <article
+          class="bg-white/70 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm backdrop-blur-md transition hover:-translate-y-1 hover:shadow-glow"
+        >
+          <div class="flex items-center gap-3 mb-3">
+            <img src="assets/avatars/user3.png" class="w-10 h-10 rounded-full border-2 border-indigo-500" alt="User" />
+            <div>
+              <h4 class="font-semibold text-indigo-600 dark:text-violet-400">Ravi Kumar</h4>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400">4 days ago • 6 min read</p>
+            </div>
+          </div>
+
+          <h2 class="font-semibold text-lg mb-1">Securing REST APIs with JWT and Middleware</h2>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-3">
+            Learn advanced security patterns for Node.js REST APIs using JSON Web Tokens, rate limiting, and CORS.
+          </p>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2 py-1 text-xs bg-zinc-100 dark:bg-zinc-800 rounded-md">#Security</span>
+            <span class="px-2 py-1 text-xs bg-zinc-100 dark:bg-zinc-800 rounded-md">#NodeJS</span>
+          </div>
+        </article>
+
+        <article
+          class="bg-white/70 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm backdrop-blur-md transition hover:-translate-y-1 hover:shadow-glow"
+        >
+          <div class="flex items-center gap-3 mb-3">
+            <img src="assets/avatars/user4.png" class="w-10 h-10 rounded-full border-2 border-violet-500" alt="User" />
+            <div>
+              <h4 class="font-semibold text-indigo-600 dark:text-violet-400">Nina Dev</h4>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400">1 week ago • 5 min read</p>
+            </div>
+          </div>
+
+          <h2 class="font-semibold text-lg mb-1">Exploring Prompt Engineering with LLMs</h2>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-3">
+            Understanding how to design effective prompts for large language models like GPT-4 and improving developer workflows.
+          </p>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2 py-1 text-xs bg-zinc-100 dark:bg-zinc-800 rounded-md">#AI</span>
+            <span class="px-2 py-1 text-xs bg-zinc-100 dark:bg-zinc-800 rounded-md">#LLM</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- THEME SCRIPT -->
+    <script>
+      const html = document.documentElement;
+      const saved = localStorage.getItem("theme");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && systemDark)) html.classList.add("dark");
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        html.classList.toggle("dark");
+        localStorage.setItem("theme", html.classList.contains("dark") ? "dark" : "light");
+      });
+    </script>
+  </body>
+</html>

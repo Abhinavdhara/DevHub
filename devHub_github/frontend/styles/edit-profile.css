@@ -1,0 +1,173 @@
+/* ---------------------------------------------------
+   DevHub Edit Profile Page Styles
+   Light Mode: Skype Aesthetic
+   Dark Mode: Gamma Aesthetic
+--------------------------------------------------- */
+
+body {
+  font-family: "Inter", sans-serif;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+
+
+/* ---------- Section Card ---------- */
+section {
+  transition: all 0.4s ease;
+  backdrop-filter: blur(18px);
+  border-radius: 16px;
+}
+section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 120, 215, 0.08);
+}
+body.dark section:hover {
+  box-shadow: 0 8px 25px rgba(157, 134, 255, 0.12);
+}
+
+/* ---------- Headings ---------- */
+h1 {
+  background: linear-gradient(90deg, #0078d7, #00aaff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+body.dark h1 {
+  background: linear-gradient(90deg, #9d86ff, #6d6aff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Inputs & Textareas ---------- */
+input,
+textarea {
+  background: #f9fbff;
+  border: 1px solid #dbe7f5;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: #1a1f2b;
+  outline: none;
+  padding: 10px 14px;
+  transition: all 0.25s ease;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #a3a3a3;
+}
+input:focus,
+textarea:focus {
+  background: #ffffff;
+  border-color: #0078d7;
+  box-shadow: 0 0 8px rgba(0, 120, 215, 0.25);
+}
+body.dark input,
+body.dark textarea {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f0f0ff;
+}
+body.dark input:focus,
+body.dark textarea:focus {
+  border-color: #9d86ff;
+  box-shadow: 0 0 10px rgba(157, 134, 255, 0.3);
+}
+
+/* ---------- Labels ---------- */
+label {
+  font-weight: 500;
+  color: #3257ac;
+  transition: color 0.3s ease;
+}
+body.dark label {
+  color: #ddddee;
+}
+
+/* ---------- Avatar Section ---------- */
+section img {
+  transition: all 0.3s ease;
+}
+section img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 120, 215, 0.25);
+}
+body.dark section img:hover {
+  box-shadow: 0 0 25px rgba(157, 134, 255, 0.25);
+}
+button.text-indigo-600:hover,
+button.text-violet-400:hover {
+  color: #0078d7;
+  text-decoration: underline;
+}
+body.dark button.text-violet-400:hover {
+  color: #9d86ff;
+}
+
+/* ---------- Primary Button ---------- */
+button[type="submit"] {
+  background: linear-gradient(135deg, #00aaff, #0078d7);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 15px rgba(0, 120, 215, 0.25);
+}
+button[type="submit"]:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 0 25px rgba(0, 120, 215, 0.35);
+}
+body.dark button[type="submit"] {
+  background: linear-gradient(135deg, #6d6aff, #9d86ff);
+  box-shadow: 0 0 20px rgba(157, 134, 255, 0.25);
+}
+body.dark button[type="submit"]:hover {
+  box-shadow: 0 0 30px rgba(157, 134, 255, 0.4);
+}
+
+/* ---------- Info Text ---------- */
+p.text-xs {
+  color: #9ca3af;
+  font-style: italic;
+}
+body.dark p.text-xs {
+  color: #a7a7d4;
+}
+
+/* ---------- Animations ---------- */
+main {
+  animation: fadeInUp 0.6s ease-out;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cdd9e8;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0078d7;
+}
+body.dark ::-webkit-scrollbar-thumb {
+  background: rgba(157, 134, 255, 0.25);
+}
+body.dark ::-webkit-scrollbar-thumb:hover {
+  background: #9d86ff;
+}

@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DevHub • Account Settings</title>
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          boxShadow: {
+            soft: '0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.06)',
+            softdark: '0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Theme-color for browser chrome -->
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace; }
+
+    /* Smooth transitions for interactive bits */
+    button, a, input, textarea, select, .card {
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .12s ease;
+    }
+
+    /* Nice scrollbar */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-thumb { background: rgba(120,120,128,.25); border-radius: 999px; }
+    html.dark ::-webkit-scrollbar-thumb { background: rgba(120,120,128,.35); }
+
+    /* Scrollspy active link */
+    .settings-link[aria-current="true"] {
+      background: rgba(99,102,241,.12);
+      color: #4f46e5;
+    }
+    html.dark .settings-link[aria-current="true"] {
+      background: rgba(99,102,241,.16);
+      color: #a5b4fc;
+    }
+
+    /* Toast */
+    #save-toast {
+      pointer-events: none;
+      transform: translateY(6px);
+      opacity: 0;
+      transition: transform .18s ease, opacity .18s ease;
+    }
+    #save-toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Menu pop */
+    #profile-menu:not(.hidden) > div { animation: menuPop .16s ease-out; transform-origin: top right; }
+    @keyframes menuPop { from { opacity:.0; transform: translateY(-4px) scale(.98);} to {opacity:1; transform: translateY(0) scale(1);} }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      html { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+  <!-- Topbar -->
+  <header class="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/75 backdrop-blur supports-[backdrop-filter]:bg-white/55 dark:border-zinc-800/80 dark:bg-zinc-950/70">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center gap-3">
+        <!-- Logo -->
+        <a href="index.html" class="group inline-flex items-center gap-2 rounded-xl px-2 py-1">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-sm font-bold text-white">{ }</span>
+          <span class="text-lg font-semibold tracking-tight">DevHub</span>
+        </a>
+
+        <!-- Search -->
+        <div class="hidden md:flex flex-1 items-center">
+          <label for="global-search" class="sr-only">Search</label>
+          <div class="relative w-full max-w-xl">
+            <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-zinc-400 dark:text-zinc-500">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </span>
+            <input id="global-search" type="search" placeholder="Search settings…"
+              class="w-full rounded-2xl border border-zinc-200 bg-zinc-100 pl-10 pr-12 py-2.5 text-sm text-zinc-800 placeholder-zinc-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200"/>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="ml-auto flex items-center gap-2">
+          <button id="theme-toggle" type="button" class="rounded-xl border border-zinc-200 bg-zinc-100 p-2 hover:bg-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800" aria-label="Toggle theme">
+            <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-zinc-700 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707"/><circle cx="12" cy="12" r="4"/>
+            </svg>
+            <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="hidden h-5 w-5 text-zinc-300 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <!-- Profile + dropdown -->
+          <div class="relative">
+            <button id="profile-toggle" type="button"
+              class="ml-1 inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+              aria-haspopup="menu" aria-expanded="false" aria-controls="profile-menu">
+              <span class="relative inline-block">
+                <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=80&w=80&auto=format&fit=crop"
+                     alt="Your profile" class="h-8 w-8 rounded-full object-cover"/>
+                <span id="my-presence" class="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-zinc-950" aria-hidden="true"></span>
+              </span>
+            </button>
+
+            <!-- Floating profile menu -->
+            <div id="profile-menu" role="menu" class="hidden absolute right-0 mt-2 w-72 z-50">
+              <div class="relative rounded-2xl border border-zinc-200 bg-white shadow-lg shadow-zinc-900/10 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-softdark">
+                <div class="absolute -top-2 right-6 h-4 w-4 rotate-45 bg-white border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800" aria-hidden="true"></div>
+
+                <div class="flex items-center gap-3 px-4 py-3 border-b border-zinc-200 dark:border-zinc-800">
+                  <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=80&w=80&auto=format&fit=crop" class="h-9 w-9 rounded-full border border-zinc-200 dark:border-zinc-700" alt="Your avatar"/>
+                  <div>
+                    <p class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Sachin Dev</p>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400">sachin@example.com</p>
+                  </div>
+                </div>
+
+                <nav class="p-2 text-sm">
+                  <a href="profile.html" role="menuitem" class="flex items-center gap-2 rounded-xl px-3 py-2 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"><span>👤</span><span>View Profile</span></a>
+                  <a href="Account Settings.html" role="menuitem" class="flex items-center gap-2 rounded-xl px-3 py-2 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"><span>⚙️</span><span>Account Settings</span></a>
+                  <a href="forum.html" role="menuitem" class="flex items-center gap-2 rounded-xl px-3 py-2 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"><span>💬</span><span>My Discussions</span></a>
+                </nav>
+
+                <div class="px-4 pb-3">
+                  <div class="rounded-xl border border-zinc-200 p-2 dark:border-zinc-800">
+                    <div class="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Status</div>
+                    <div class="mt-2 grid grid-cols-3 gap-1">
+                      <button type="button" data-status="online"    class="status-btn rounded-lg px-2 py-1.5 text-xs bg-zinc-100 text-zinc-800 aria-pressed:bg-emerald-600 aria-pressed:text-white dark:bg-zinc-800 dark:text-zinc-200" aria-pressed="true">Online</button>
+                      <button type="button" data-status="busy"      class="status-btn rounded-lg px-2 py-1.5 text-xs bg-zinc-100 text-zinc-800 aria-pressed:bg-amber-500 aria-pressed:text-white dark:bg-zinc-800 dark:text-zinc-200" aria-pressed="false">Busy</button>
+                      <button type="button" data-status="invisible" class="status-btn rounded-lg px-2 py-1.5 text-xs bg-zinc-100 text-zinc-800 aria-pressed:bg-zinc-600 aria-pressed:text-white dark:bg-zinc-800 dark:text-zinc-200" aria-pressed="false">Invisible</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="border-t border-zinc-200 px-4 py-2.5 text-sm dark:border-zinc-800">
+                  <button type="button" role="menuitem" class="w-full text-left text-red-500 hover:text-red-400">Sign out</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- /Profile -->
+        </div>
+      </div>
+    </header>
+
+    <!-- Page -->
+    <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
+      <!-- Breadcrumb / Title -->
+      <div class="mb-6">
+        <nav class="text-xs text-zinc-500 dark:text-zinc-500">
+          <a href="index.html" class="hover:underline">Home</a> <span class="mx-1">/</span> Settings
+        </nav>
+        <div class="mt-2 flex items-center justify-between">
+          <h1 class="text-xl font-semibold">Account Settings</h1>
+          <span id="save-state" class="text-xs text-zinc-500">All changes are saved automatically</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Settings Nav -->
+        <aside class="lg:col-span-3">
+          <nav class="rounded-2xl border border-zinc-200 bg-white p-2 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-softdark sticky top-[5.25rem]">
+            <a href="#profile"       class="settings-link block rounded-xl px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800" aria-current="true">Profile</a>
+            <a href="#account"       class="settings-link block rounded-xl px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Account</a>
+            <a href="#security"      class="settings-link block rounded-xl px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Security</a>
+            <a href="#privacy"       class="settings-link block rounded-xl px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Privacy</a>
+            <a href="#notifications" class="settings-link block rounded-xl px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Notifications</a>
+            <a href="#appearance"    class="settings-link block rounded-xl px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Appearance</a>
+            <a href="#integrations"  class="settings-link block rounded-xl px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Integrations & API</a>
+            <a href="#sessions"      class="settings-link block rounded-xl px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Sessions & Devices</a>
+            <a href="#danger"        class="settings-link block rounded-xl px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20">Danger Zone</a>
+          </nav>
+        </aside>
+
+        <!-- Content -->
+        <section class="lg:col-span-6 space-y-6">
+          <!-- Profile -->
+          <section id="profile" class="rounded-2xl border border-zinc-200 bg-white p-4 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-softdark">
+            <header class="mb-3">
+              <h2 class="text-sm font-semibold">Profile</h2>
+              <p class="text-xs text-zinc-500">Update your public information.</p>
+            </header>
+            <div class="grid sm:grid-cols-[140px_1fr] gap-4">
+              <!-- Avatar -->
+              <div class="space-y-2">
+                <div class="relative h-28 w-28 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800">
+                  <img id="avatar-preview" src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=160&w=160&auto=format&fit=crop" class="h-full w-full object-cover" alt="Avatar preview">
+                </div>
+                <label class="block">
+                  <span class="sr-only">Upload avatar</span>
+                  <input id="avatar-input" type="file" accept="image/*" class="hidden">
+                  <button id="avatar-button" type="button" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800">Change</button>
+                </label>
+              </div>
+              <!-- Fields -->
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs mb-1">Display name</label>
+                  <input type="text" value="Sachin Dev" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-950" />
+                </div>
+                <div>
+                  <label class="block text-xs mb-1">Username</label>
+                  <div class="flex rounded-xl border border-zinc-200 bg-zinc-50 focus-within:border-indigo-500 dark:border-zinc-800 dark:bg-zinc-950">
+                    <span class="px-3 py-2 text-sm text-zinc-500">@</span>
+                    <input type="text" value="sachin" class="flex-1 rounded-r-xl bg-transparent px-2 py-2 text-sm outline-none"/>
+                  </div>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs mb-1">Bio</label>
+                  <textarea rows="3" placeholder="Tell people what you're building…" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-950"></textarea>
+                </div>
+                <div>
+                  <label class="block text-xs mb-1">Location</label>
+                  <input type="text" placeholder="City, Country" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-950"/>
+                </div>
+                <div>
+                  <label class="block text-xs mb-1">Website</label>
+                  <input type="url" placeholder="https://example.com" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-950"/>
+                </div>
+                <div>
+                  <label class="block text-xs mb-1">GitHub</label>
+                  <input type="text" placeholder="username" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-950"/>
+                </div>
+                <div>
+                  <label class="block text-xs mb-1">LinkedIn</label>
+                  <input type="text" placeholder="profile handle" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-950"/>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Account -->
+          <section id="account" class="rounded-2xl border border-zinc-200 bg-white p-4 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-softdark">
+            <header class="mb-3">
+              <h2 class="text-sm font-semibold">Account</h2>
+              <p class="text-xs text-zinc-500">Login & identity.</p>
+            </header>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs mb-1">Primary email</label>
+                <div class="flex gap-2">
+                  <input type="email" value="sachin@example.com" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-950"/>
+                  <span class="inline-flex items-center rounded-lg bg-emerald-600/15 px-2 py-1 text-[11px] text-emerald-600">Verified</span>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs mb-1">Timezone</label>
+                <select class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-950">
+                  <option>Asia/Kolkata (IST)</option>
+                  <option>UTC</option>
+                  <option>America/Los_Angeles (PST)</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2 grid sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs mb-1">Current password</label>
+                  <div class="relative">
+                    <input id="pw-current" type="password" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm pr-10 dark:border-zinc-800 dark:bg-zinc-950"/>
+                    <button data-toggle="#pw-current" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300">Show</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs mb-1">New password</label>
+                  <div class="relative">
+                    <input id="pw-new" type="password" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm pr-10 dark:border-zinc-800 dark:bg-zinc-950"/>
+                    <button data-toggle="#pw-new" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300">Show</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs mb-1">Confirm new password</label>
+                  <div class="relative">
+                    <input id="pw-confirm" type="password" class="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm pr-10 dark:border-zinc-800 dark:bg-zinc-950"/>
+                    <button data-toggle="#pw-confirm" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300">Show</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Security -->
+          <section id="security" class="rounded-2xl border border-zinc-200 bg-white p-4 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-softdark">
+            <header class="mb-3">
+              <h2 class="text-sm font-semibold">Security</h2>
+              <p class="text-xs text-zinc-500">Protect your account.</p>
+            </header>
+
+            <!-- 2FA -->
+            <div class="rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="text-sm font-medium">Two-factor authentication (TOTP)</div>
+                  <div class="text-xs text-zinc-500">Add an extra layer of security with an authenticator app.</div>
+                </div>
+                <button id="btn-2fa-toggle" type="button" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500">Enable</button>
+              </div>
+              <div id="twofa-setup" class="hidden mt-3 grid sm:grid-cols-[160px_1fr] gap-3">
+                <div class="rounded-lg border border-dashed border-zinc-300 bg-zinc-50 p-3 text-center text-xs text-zinc-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-400">QR Code<br/>Placeholder</div>
+                <div class="space-y-2">
+                  <div class="text-xs text-zinc-500">Secret key:</div>
+                  <div class="mono text-xs rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1 dark:border-zinc-800 dark:bg-zinc-950">JBSWY3DPEHPK3PXP</div>
+                  <div class="grid sm:grid-cols-[1fr_auto] gap-2">
+                    <input id="twofa-code" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit code" class="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-950"/>
+                    <button id="twofa-confirm" type="button" class="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-500">Confirm</button>
+                  </div>
+                  <p id="twofa-status" class="text-xs text-zinc-500">Waiting for confirmation…</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Login alerts -->
+            <div class="mt-3 flex items-center justify-between rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
+              <div>
+                <div class="text-sm font-medium">New device login alerts</div>
+                <div class="text-xs text-zinc-500">Email me if someone signs in from a new device or location.</div>
+              </div>
+              <button class="switch" role="switch" aria-checked="true"></button>
+            </div>
+          </section>
+
+          <!-- Privacy -->
+          <section id="privacy" class="rounded-2xl border border-zinc-200 bg-white p-4 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-softdark">
+            <header class="mb-3">
+              <h2 class="text-sm font-semibold">Privacy</h2>
+              <p class="text-xs text-zinc-500">Control who sees your info.</p>
+            </header>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
+                <div>
+                  <div class="text-sm font-medium">Public profile</div>
+                  <div class="text-xs text-zinc-500">Allow anyone to view your profile page.</div>
+                </div>
+                <button class="switch" role="switch" aria-checked="true"></button>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
+                <div>
+                  <div class="text-sm font-medium">Show activity status</div>
+                  <div class="text-xs text-zinc-500">Display when you’re online and your last active time.</div>
+                </div>
+                <button class="switch" role="switch" aria-checked="true"></button>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
+                <div>
+                  <div class="text-sm font-medium">Direct messages</div>
+                  <div class="text-xs text-zinc-500">Who can message you?</div>
+                </div>
+                <select class="rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1.5 text-sm dark:border-zinc-800 dark:bg-zinc-950">
+                  <option>Everyone</option>
+                  <option>People I follow</option>
+                  <option>Nobody</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
+                <div>
+                  <div class="text-sm font-medium">Search engine indexing</div>
+                  <div class="text-xs text-zinc-500">Allow search engines to index your profile.</div>
+                </div>
+                <button class="switch" role="switch" aria-checked="false"></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Notifications -->
+          <section id="notifications" class="rounded-2xl border border-zinc-200 bg-white p-4 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-softdark">
+            <header class="mb-3">
+              <h2 class="text-sm font-semibold">Notifications</h2>
+              <p class="text-xs text-zinc-500">Choose what you want to be notified about.</p>
+            </header>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="flex items-center justify-between rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
+                <span class="text-sm">Mentions</span><button class="switch" role="switch" aria-checked="true"></button>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
+                <span class="text-sm">Replies to my posts</span><button class="switch" role="switch" aria-checked="true"></button>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
+                <span class="text-sm">New followers</span><button class="switch" role="switch" aria-checked="true"></button>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
+                <span class="text-sm">Event reminders</span><button class="switch" role="switch" aria-checked="true"></button>
+              </div>
+              <div class="sm:col-span-2 flex items-center justify-between rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
+                <div>
+                  <div class="text-sm font-medium">Email digests</div>
+                  <div class="text-xs text-zinc-500">Get a summary of activity.</div>
+                </div>
+                <select class="rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1.5 text-sm dark:border-zinc-800 dark:bg-zinc-950">
+                  <option>Daily</option>
+                  <option selected>Weekly</option>
+                  <option>Off</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Appearance -->
+          <section id="appearance" class="rounded-2xl border border-zinc-200 bg-white p-4 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-softdark">
+            <header class="mb-3">
+              <h2 class="text-sm font-semibold">Appearance</h2>
+              <p class="text-xs text-zinc-500">Theme & density.</p>
+            </header>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
+                <div class="text-sm font-medium mb-2">Theme</div>
+                <div class="flex gap-2">
+                  <label class="inline-flex items-center gap-2 rounded-lg border border-zinc-200 px-3 py-1.5 text-sm dark:border-zinc-800">
+                    <input type="radio" name="themePref" value="system" class="accent-indigo-600" checked> System
+                  </label>
+                  <label class="inline-flex items-center gap-2 rounded-lg border border-zinc-200 px-3 py-1.5 text-sm dark:border-zinc-800">
+                    <input type="radio" name="themePref" value="light" class="accent-indigo-600"> Light
+                  </label>
+                  <label class="inline-flex items-center gap-2 rounded-lg border border-zinc-200 px-3 py-1.5 text-sm dark:border-zinc-800">
+                    <input type="radio" name="themePref" value="dark" class="accent-indigo-600"> Dark
+                  </label>
+                </div>
+              </div>
+              <div class="rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
+                <div class="text-sm font-medium mb-1">Density</div>
+                <select class="w-full rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm dark:border-zinc-800 dark:bg-zinc-950">
+                  <option>Comfortable</option>
+                  <option>Compact</option>
+                </select>
+                <div class="mt-3 text-xs text-zinc-500">Code font size</div>
+                <input id="code-size" type="range" min="12" max="18" value="14" class="w-full accent-indigo-600">
+              </div>
+            </div>
+          </section>
+
+          <!-- Integrations & API -->
+          <section id="integrations" class="rounded-2xl border border-zinc-200 bg-white p-4 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-softdark">
+            <header class="mb-3">
+              <h2 class="text-sm font-semibold">Integrations & API</h2>
+              <p class="text-xs text-zinc-500">Connect GitHub and manage API tokens.</p>
+            </header>
+
+            <div class="grid gap-3">
+              <!-- GitHub connect -->
+              <div class="flex items-center justify-between rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
+                <div class="flex items-center gap-3">
+                  <div class="h-8 w-8 rounded-lg bg-zinc-100 grid place-items-center dark:bg-zinc-800">🐙</div>
+                  <div>
+                    <div class="text-sm font-medium">GitHub</div>
+                    <div class="text-xs text-zinc-500">Status: <span id="gh-status" class="font-medium text-emerald-600">Connected</span></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <label class="inline-flex items-center gap-2 text-xs">
+                    <input id="gh-sync" type="checkbox" class="accent-indigo-600" checked> Sync commits
+                  </label>
+                  <button id="gh-disconnect" type="button" class="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800" data-connected="true">Disconnect</button>
+                </div>
+              </div>
+
+              <!-- API tokens -->
+              <div class="rounded-xl border border-zinc-200 p-3 dark:border-zinc-800">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-sm font-medium">API tokens</div>
+                    <div class="text-xs text-zinc-500">Use tokens for CLI and integrations. Keep them secret.</div>
+                  </div>
+                  <button id="new-token" type="button" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500">Generate</button>
+                </div>
+                <div id="token-list" class="mt-3 divide-y divide-zinc-200 text-sm dark:divide-zinc-800">
+                  <!-- Example token row -->
+                  <div class="flex items-center gap-3 py-2" data-token-row>
+                    <div class="mono text-xs bg-zinc-100 dark:bg-zinc-800 rounded-lg px-2 py-1">devhub_xxx…4F9A</div>
+                    <span class="text-xs text-zinc-500">created 2d ago</span>
+                    <div class="ml-auto flex items-center gap-2">
+                      <button data-copy="devhub_xxx...4F9A" type="button" class="rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1 text-xs hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800">Copy</button>
+                      <button type="button" class="token-revoke text-red-600 hover:text-red-500 text-xs">Revoke</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Sessions -->
+          <section id="sessions" class="rounded-2xl border border-zinc-200 bg-white p-4 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-softdark">
+            <header class="mb-3">
+              <h2 class="text-sm font-semibold">Sessions & Devices</h2>
+              <p class="text-xs text-zinc-500">Sign out from devices you don’t recognize.</p>
+            </header>
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 divide-y divide-zinc-200 dark:divide-zinc-800">
+              <div class="flex items-center gap-3 p-3" data-session-row>
+                <div class="h-8 w-8 rounded-lg bg-zinc-100 grid place-items-center dark:bg-zinc-800">💻</div>
+                <div class="text-sm">
+                  <div>Chrome • Windows</div>
+                  <div class="text-xs text-zinc-500">Bengaluru, IN • Active now</div>
+                </div>
+                <button type="button" class="ml-auto session-revoke rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1 text-xs hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800">Sign out</button>
+              </div>
+              <div class="flex items-center gap-3 p-3" data-session-row>
+                <div class="h-8 w-8 rounded-lg bg-zinc-100 grid place-items-center dark:bg-zinc-800">📱</div>
+                <div class="text-sm">
+                  <div>Safari • iPhone</div>
+                  <div class="text-xs text-zinc-500">Pune, IN • 2 days ago</div>
+                </div>
+                <button type="button" class="ml-auto session-revoke rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1 text-xs hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800">Revoke</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Danger Zone -->
+          <section id="danger" class="rounded-2xl border border-zinc-200 bg-white p-4 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-softdark">
+            <header class="mb-3">
+              <h2 class="text-sm font-semibold text-red-600 dark:text-red-400">Danger Zone</h2>
+              <p class="text-xs text-zinc-500">Proceed with caution.</p>
+            </header>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between rounded-xl border border-red-200/70 p-3 dark:border-red-800/40">
+                <div>
+                  <div class="text-sm font-medium">Export data</div>
+                  <div class="text-xs text-zinc-500">Get a copy of your data in JSON.</div>
+                </div>
+                <button type="button" class="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800">Export</button>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-red-200/70 p-3 dark:border-red-800/40">
+                <div>
+                  <div class="text-sm font-medium text-red-600 dark:text-red-400">Delete account</div>
+                  <div class="text-xs text-zinc-500">This action is irreversible.</div>
+                </div>
+                <button id="delete-account" type="button" class="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-500">Delete</button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- Right rail -->
+        <aside class="lg:col-span-3 space-y-4">
+          <div class="rounded-2xl border border-zinc-200 bg-white p-4 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-softdark">
+            <div class="text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">Tips</div>
+            <ul class="text-sm space-y-2 text-zinc-600 dark:text-zinc-300">
+              <li>Use a recognizable avatar and clear headline.</li>
+              <li>Enable 2FA to keep your account secure.</li>
+              <li>Connect GitHub to showcase contributions.</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-zinc-200 bg-white p-4 shadow-soft dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-softdark">
+            <div class="text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">Help</div>
+            <div class="text-sm text-zinc-600 dark:text-zinc-300">Stuck? Email <a class="text-indigo-600 dark:text-indigo-400 hover:underline" href="mailto:support@devhub.app">support@devhub.app</a></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Save Toast -->
+    <div id="save-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 rounded-2xl border border-zinc-200 bg-white px-3 py-2 text-sm shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
+      <span id="save-toast-text">Saved</span>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+      // ===== Theme boot =====
+      const html = document.documentElement;
+      const pref = localStorage.getItem('theme');
+      const osDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (pref === 'dark' || (!pref && osDark)) html.classList.add('dark');
+
+      const themeBtn = document.getElementById('theme-toggle');
+      const saveToast = document.getElementById('save-toast');
+      const saveToastText = document.getElementById('save-toast-text');
+      let toastTimer;
+
+      function showToast(msg = 'Saved') {
+        saveToastText.textContent = msg;
+        saveToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => saveToast.classList.remove('show'), 1200);
+      }
+      function syncThemeAria(){ themeBtn?.setAttribute('aria-pressed', html.classList.contains('dark')?'true':'false'); }
+      syncThemeAria();
+      themeBtn?.addEventListener('click', () => {
+        html.classList.toggle('dark');
+        localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        syncThemeAria();
+        showToast('Theme updated');
+      });
+
+      // ===== Profile menu =====
+      const profileToggle = document.getElementById('profile-toggle');
+      const profileMenu = document.getElementById('profile-menu');
+      function closeMenu(){ profileMenu?.classList.add('hidden'); profileToggle?.setAttribute('aria-expanded','false'); }
+      function openMenu(){ profileMenu?.classList.remove('hidden'); profileToggle?.setAttribute('aria-expanded','true'); }
+      profileToggle?.addEventListener('click', (e)=>{ e.stopPropagation(); profileMenu.classList.contains('hidden') ? openMenu() : closeMenu(); });
+      document.addEventListener('click', (e)=>{ if (!profileMenu || profileMenu.classList.contains('hidden')) return; if (!profileMenu.contains(e.target) && !profileToggle.contains(e.target)) closeMenu(); });
+      document.addEventListener('keydown', (e)=>{ if (e.key === 'Escape') closeMenu(); });
+
+      // ===== Presence + Status buttons =====
+      const statusButtons = Array.from(document.querySelectorAll('.status-btn'));
+      const presenceDot = document.getElementById('my-presence');
+      const STATUS_KEY = 'devhub-status';
+      const colors = { online:'bg-emerald-500', busy:'bg-amber-500', invisible:'bg-zinc-500' };
+      function setStatusUI(v){
+        statusButtons.forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.status===v)));
+        presenceDot?.classList.remove(...Object.values(colors));
+        presenceDot?.classList.add(colors[v]||colors.online);
+      }
+      setStatusUI(localStorage.getItem(STATUS_KEY) || 'online');
+      statusButtons.forEach(btn => btn.addEventListener('click', ()=>{
+        const v = btn.dataset.status;
+        localStorage.setItem(STATUS_KEY, v);
+        setStatusUI(v);
+        showToast('Status updated');
+      }));
+
+      // ===== Avatar upload preview =====
+      const avatarInput = document.getElementById('avatar-input');
+      const avatarButton = document.getElementById('avatar-button');
+      const avatarPreview = document.getElementById('avatar-preview');
+      avatarButton?.addEventListener('click', ()=> avatarInput?.click());
+      avatarInput?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        avatarPreview.src = url;
+        showToast('Avatar updated');
+        // In a real app, upload via fetch/FormData here.
+        setTimeout(()=> URL.revokeObjectURL(url), 2000);
+      });
+
+      // ===== Password show/hide =====
+      document.querySelectorAll('[data-toggle]').forEach(btn=>{
+        const sel = btn.getAttribute('data-toggle');
+        const input = document.querySelector(sel);
+        btn.addEventListener('click', ()=>{
+          if (!input) return;
+          const isPw = input.getAttribute('type') === 'password';
+          input.setAttribute('type', isPw ? 'text' : 'password');
+          btn.textContent = isPw ? 'Hide' : 'Show';
+        });
+      });
+
+      // ===== 2FA mock flow =====
+      const twofaToggle = document.getElementById('btn-2fa-toggle');
+      const twofaSetup  = document.getElementById('twofa-setup');
+      const twofaCode   = document.getElementById('twofa-code');
+      const twofaConfirm= document.getElementById('twofa-confirm');
+      const twofaStatus = document.getElementById('twofa-status');
+
+      twofaToggle?.addEventListener('click', ()=>{
+        const state = twofaToggle.dataset.enabled;
+        if (state === 'true') {
+          twofaToggle.textContent = 'Enable';
+          twofaToggle.dataset.enabled = 'false';
+          showToast('Two-factor disabled');
+        } else if (state === 'pending') {
+          twofaSetup.classList.add('hidden');
+          twofaToggle.textContent = 'Enable';
+          twofaToggle.dataset.enabled = 'false';
+        } else {
+          twofaSetup.classList.remove('hidden');
+          twofaToggle.textContent = 'Cancel';
+          twofaToggle.dataset.enabled = 'pending';
+        }
+      });
+
+      twofaConfirm?.addEventListener('click', ()=>{
+        const code = (twofaCode.value || '').trim();
+        if (code.length === 6) {
+          twofaStatus.textContent = 'Two-factor enabled';
+          twofaSetup.classList.add('hidden');
+          twofaToggle.textContent = 'Disable';
+          twofaToggle.dataset.enabled = 'true';
+          showToast('Two-factor enabled');
+          twofaCode.value = '';
+        } else {
+          twofaStatus.textContent = 'Invalid code — try again.';
+        }
+      });
+
+      // ===== Pretty switches (with knob) =====
+      function updateSwitch(el){
+        const on = el.getAttribute('aria-checked') === 'true';
+        el.className = 'switch inline-flex items-center h-6 w-10 rounded-full transition duration-200 ease-out ' + (on ? 'bg-emerald-600' : 'bg-zinc-300 dark:bg-zinc-700');
+        if (!el.querySelector('.knob')) {
+          const s = document.createElement('span');
+          s.className = 'knob h-5 w-5 bg-white rounded-full shadow transform transition';
+          el.appendChild(s);
+        }
+        el.querySelector('.knob').style.transform = on ? 'translateX(16px)' : 'translateX(0)';
+      }
+      document.querySelectorAll('button.switch').forEach(sw=>{
+        updateSwitch(sw);
+        sw.addEventListener('click', ()=>{
+          const now = sw.getAttribute('aria-checked') !== 'true';
+          sw.setAttribute('aria-checked', String(now));
+          updateSwitch(sw);
+          showToast();
+        });
+      });
+
+      // ===== Scrollspy =====
+      const spyLinks = Array.from(document.querySelectorAll('.settings-link'));
+      const spySections = spyLinks.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if (entry.isIntersecting) {
+            spyLinks.forEach(l => l.setAttribute('aria-current','false'));
+            const active = document.querySelector('.settings-link[href="#'+entry.target.id+'"]');
+            active?.setAttribute('aria-current','true');
+          }
+        });
+      }, { rootMargin: '-40% 0% -50% 0%', threshold: 0.01 });
+      spySections.forEach(sec => io.observe(sec));
+
+      // ===== Global search: jump to section on Enter =====
+      const searchInput = document.getElementById('global-search');
+      searchInput?.addEventListener('keydown', (e)=>{
+        if (e.key !== 'Enter') return;
+        const q = (searchInput.value || '').trim().toLowerCase();
+        if (!q) return;
+        const target = Array.from(document.querySelectorAll('main section[id]')).find(sec => {
+          const title = sec.querySelector('h2')?.textContent?.toLowerCase() || '';
+          return sec.id.includes(q) || title.includes(q);
+        });
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // ===== GitHub connect/disconnect =====
+      const ghStatus = document.getElementById('gh-status');
+      const ghSync = document.getElementById('gh-sync');
+      const ghBtn = document.getElementById('gh-disconnect');
+      ghBtn?.addEventListener('click', ()=>{
+        const connected = ghBtn.dataset.connected === 'true';
+        if (connected) {
+          ghStatus.textContent = 'Disconnected';
+          ghStatus.classList.remove('text-emerald-600'); ghStatus.classList.add('text-zinc-500');
+          ghBtn.textContent = 'Connect';
+          ghBtn.dataset.connected = 'false';
+          ghSync.checked = false; ghSync.disabled = true;
+          showToast('GitHub disconnected');
+        } else {
+          ghStatus.textContent = 'Connected';
+          ghStatus.classList.add('text-emerald-600'); ghStatus.classList.remove('text-zinc-500');
+          ghBtn.textContent = 'Disconnect';
+          ghBtn.dataset.connected = 'true';
+          ghSync.disabled = false;
+          showToast('GitHub connected');
+        }
+      });
+
+      // ===== Tokens: generate / copy / revoke =====
+      const tokenList = document.getElementById('token-list');
+      const newTokenBtn = document.getElementById('new-token');
+
+      function randomToken(){
+        const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789abcdefghijklmnopqrstuvwxyz';
+        let s = 'devhub_';
+        for (let i=0; i<28; i++) s += alphabet[Math.floor(Math.random()*alphabet.length)];
+        return s;
+      }
+      function tokenRow(mask, full){
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-3 py-2';
+        row.setAttribute('data-token-row','');
+        row.innerHTML = `
+          <div class="mono text-xs bg-zinc-100 dark:bg-zinc-800 rounded-lg px-2 py-1">${mask}</div>
+          <span class="text-xs text-zinc-500">created just now</span>
+          <div class="ml-auto flex items-center gap-2">
+            <button data-copy="${full}" type="button" class="rounded-lg border border-zinc-200 bg-zinc-50 px-2 py-1 text-xs hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800">Copy</button>
+            <button type="button" class="token-revoke text-red-600 hover:text-red-500 text-xs">Revoke</button>
+          </div>`;
+        return row;
+      }
+      newTokenBtn?.addEventListener('click', ()=>{
+        const token = randomToken();
+        const mask = token.slice(0, 10) + '…' + token.slice(-4);
+        tokenList.prepend(tokenRow(mask, token));
+        showToast('New token generated');
+      });
+      document.addEventListener('click', (e)=>{
+        const t = e.target;
+        if (t.matches('[data-copy]')) {
+          navigator.clipboard?.writeText(t.getAttribute('data-copy'));
+          showToast('Copied');
+        }
+        if (t.classList?.contains('token-revoke')) {
+          t.closest('[data-token-row]')?.remove();
+          showToast('Token revoked');
+        }
+      });
+
+      // ===== Sessions revoke =====
+      document.querySelectorAll('.session-revoke').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          btn.closest('[data-session-row]')?.remove();
+          showToast('Session revoked');
+        });
+      });
+
+      // ===== Theme preference radios =====
+      document.querySelectorAll('input[name="themePref"]').forEach(radio=>{
+        radio.addEventListener('change', ()=>{
+          const val = document.querySelector('input[name="themePref"]:checked')?.value;
+          if (val === 'dark' || val === 'light') {
+            localStorage.setItem('theme', val);
+            html.classList.toggle('dark', val === 'dark');
+          } else {
+            localStorage.removeItem('theme');
+            html.classList.toggle('dark', osDark);
+          }
+          showToast('Theme preference saved');
+        });
+      });
+
+      // ===== Code size preference =====
+      const codeSize = document.getElementById('code-size');
+      codeSize?.addEventListener('input', ()=>{
+        localStorage.setItem('devhub-code-size', codeSize.value);
+        showToast();
+      });
+
+      // ===== Light autosave feedback on any change =====
+      document.querySelectorAll('main input:not([type="radio"]):not([type="checkbox"]), main textarea, main select').forEach(el=>{
+        el.addEventListener('change', ()=> showToast());
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,269 @@
+/* ==========================================================================
+   DevHub Theming – Skype Light + Gamma Dark
+   Works with Tailwind (CDN)
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* LIGHT (Skype-inspired) */
+  --bg-light: #f3f8fd;
+  --surface-light: #ffffff;
+  --border-light: #dbe7f5;
+  --text-primary-light: #1a1f2b;
+  --text-secondary-light: #4b5563;
+  --accent-light: #00aaff;
+  --accent-light-alt: #0078d7;
+  --shadow-light: 0 4px 12px rgba(0, 120, 215, 0.05);
+
+  /* DARK (Gamma-inspired) */
+  --bg-dark: #0b0b15;
+  --surface-dark: rgba(255, 255, 255, 0.04);
+  --surface-dark-glass: rgba(255, 255, 255, 0.07);
+  --border-dark: rgba(255, 255, 255, 0.08);
+  --text-primary-dark: #f5f5ff;
+  --text-secondary-dark: #b0b0d0;
+  --accent-dark: #6d6aff;
+  --accent-dark-alt: #9d86ff;
+  --shadow-dark: 0 0 12px rgba(157, 134, 255, 0.2);
+
+  /* Shared */
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --transition: 0.25s ease-in-out;
+}
+
+/* ===========================
+   GLOBAL BASE
+   =========================== */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  transition: background var(--transition), color var(--transition);
+}
+
+body {
+  background: var(--bg-light);
+  color: var(--text-primary-light);
+}
+
+html.dark body {
+  background: var(--bg-dark);
+  color: var(--text-primary-dark);
+}
+
+/* ===========================
+   SCROLLBARS
+   =========================== */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 100, 120, 0.2);
+  border-radius: 999px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(150, 150, 180, 0.35);
+}
+
+/* ===========================
+   HEADER / NAVBAR
+   =========================== */
+header {
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-light);
+  background: rgba(255, 255, 255, 0.7);
+  transition: background var(--transition), border-color var(--transition);
+}
+html.dark header {
+  background: rgba(15, 15, 25, 0.7);
+  border-color: var(--border-dark);
+}
+
+/* ===========================
+   SIDEBARS
+   =========================== */
+aside {
+  transition: background var(--transition);
+}
+aside nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary-light);
+  border-radius: var(--radius-md);
+  transition: background var(--transition), color var(--transition);
+}
+aside nav a:hover {
+  background: rgba(0, 122, 255, 0.08);
+  color: var(--accent-light);
+}
+html.dark aside nav a {
+  color: var(--text-secondary-dark);
+}
+html.dark aside nav a:hover {
+  background: rgba(109, 106, 255, 0.12);
+  color: var(--accent-dark);
+}
+
+/* ===========================
+   CARDS / SURFACES
+   =========================== */
+.card {
+  border: 1px solid var(--border-light);
+  background: var(--surface-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-light);
+  transition:
+    background var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 122, 255, 0.1);
+}
+html.dark .card {
+  background: var(--surface-dark);
+  border-color: var(--border-dark);
+  box-shadow: var(--shadow-dark);
+}
+html.dark .card:hover {
+  background: var(--surface-dark-glass);
+  box-shadow: 0 6px 20px rgba(109, 106, 255, 0.4);
+}
+
+/* ===========================
+   INPUTS / SEARCH
+   =========================== */
+input, textarea, select {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: #f9fbfe;
+  color: var(--text-primary-light);
+  transition: all var(--transition);
+}
+input:focus {
+  border-color: var(--accent-light);
+  box-shadow: 0 0 0 3px rgba(0, 120, 215, 0.25);
+}
+html.dark input,
+html.dark textarea {
+  border-color: var(--border-dark);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary-dark);
+}
+html.dark input:focus {
+  border-color: var(--accent-dark);
+  box-shadow: 0 0 0 3px rgba(109, 106, 255, 0.3);
+}
+
+/* ===========================
+   BUTTONS
+   =========================== */
+button {
+  border-radius: var(--radius-md);
+  transition: background var(--transition), box-shadow var(--transition), transform 0.15s ease;
+  cursor: pointer;
+}
+button:hover {
+  transform: translateY(-1px);
+}
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent-light), var(--accent-light-alt));
+  color: white;
+  box-shadow: 0 4px 14px rgba(0, 122, 255, 0.25);
+}
+.btn-accent:hover {
+  box-shadow: 0 0 16px rgba(0, 122, 255, 0.4);
+}
+html.dark .btn-accent {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent-dark-alt));
+  box-shadow: 0 0 16px rgba(109, 106, 255, 0.3);
+}
+html.dark .btn-accent:hover {
+  box-shadow: 0 0 25px rgba(157, 134, 255, 0.5);
+}
+
+/* ===========================
+   FEED CARDS
+   =========================== */
+.feed article {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  background: var(--surface-light);
+  transition: all var(--transition);
+}
+.feed article:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 122, 255, 0.12);
+}
+html.dark .feed article {
+  border-color: var(--border-dark);
+  background: var(--surface-dark);
+}
+html.dark .feed article:hover {
+  background: var(--surface-dark-glass);
+  box-shadow: 0 8px 28px rgba(157, 134, 255, 0.4);
+}
+
+/* ===========================
+   FAB (Floating Button)
+   =========================== */
+.fab {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--accent-light), var(--accent-light-alt));
+  color: white;
+  box-shadow: 0 4px 18px rgba(0, 122, 255, 0.4);
+  transition: all var(--transition);
+}
+.fab:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+html.dark .fab {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent-dark-alt));
+  box-shadow: 0 0 25px rgba(109, 106, 255, 0.4);
+}
+
+/* ===========================
+   FOOTER
+   =========================== */
+footer {
+  border-top: 1px solid var(--border-light);
+  font-size: 0.75rem;
+  color: var(--text-secondary-light);
+  padding: 2rem 0;
+  transition: color var(--transition), border-color var(--transition);
+}
+html.dark footer {
+  border-color: var(--border-dark);
+  color: var(--text-secondary-dark);
+}
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.6s forwards;
+}
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

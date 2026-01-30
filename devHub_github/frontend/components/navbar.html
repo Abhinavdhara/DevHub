@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevHub Navbar</title>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ---------------------------------------------------
+         DevHub Navbar (Unified Styling)
+         Light Mode: Skype | Dark Mode: Gamma
+      --------------------------------------------------- */
+
+      :root {
+        --brand-light: #0078d7;
+        --brand-dark: #9d86ff;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        background-color: #fafafa;
+        color: #1f2937;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+
+      html.dark body {
+        background-color: #0b0b15;
+        color: #f0f0ff;
+      }
+
+      /* Navbar base */
+      header {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        z-index: 50;
+        backdrop-filter: blur(14px);
+        height: 68px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: background 0.3s ease, border-color 0.3s ease;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        background: rgba(255, 255, 255, 0.7);
+      }
+
+      html.dark header {
+        background: rgba(18, 18, 35, 0.65);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .navbar-container {
+        width: 100%;
+        max-width: 1150px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 1rem;
+      }
+
+      /* Brand */
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+
+      .brand-icon {
+        height: 36px;
+        width: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: bold;
+        font-size: 0.9rem;
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+        transition: transform 0.3s ease;
+      }
+
+      .brand-icon:hover {
+        transform: rotate(8deg) scale(1.05);
+      }
+
+      .brand-name {
+        font-size: 1.3rem;
+        font-weight: 600;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+
+      /* Navigation Links */
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      nav a {
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.97rem;
+        color: #1f2937;
+        padding: 0.45rem 0.75rem;
+        border-radius: 8px;
+        transition: all 0.25s ease;
+      }
+
+      nav a:hover {
+        color: var(--brand-light);
+        background: #e8f1fb;
+      }
+
+      nav a.active {
+        color: var(--brand-light);
+        background: #e8f1fb;
+        font-weight: 600;
+      }
+
+      html.dark nav a {
+        color: #f0f0ff;
+      }
+
+      html.dark nav a:hover {
+        background: rgba(157, 134, 255, 0.15);
+        color: var(--brand-dark);
+      }
+
+      html.dark nav a.active {
+        background: rgba(157, 134, 255, 0.15);
+        color: var(--brand-dark);
+        font-weight: 600;
+      }
+
+      /* Theme Toggle */
+      #theme-toggle {
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 12px;
+        padding: 6px;
+        height: 36px;
+        width: 36px;
+        background: #f5f7fb;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.25s ease;
+      }
+
+      #theme-toggle:hover {
+        background: #e8f1fb;
+      }
+
+      html.dark #theme-toggle {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      html.dark #theme-toggle:hover {
+        background: rgba(157, 134, 255, 0.1);
+      }
+
+      #theme-toggle svg {
+        height: 18px;
+        width: 18px;
+        stroke-width: 2;
+        color: #1f2937;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+
+      html.dark #theme-toggle svg {
+        color: #f0f0ff;
+      }
+
+      #icon-sun {
+        display: block;
+      }
+      #icon-moon {
+        display: none;
+      }
+      html.dark #icon-sun {
+        display: none;
+      }
+      html.dark #icon-moon {
+        display: block;
+      }
+
+      /* Mobile Menu */
+      .menu-toggle {
+        display: none;
+        cursor: pointer;
+        background: none;
+        border: none;
+        outline: none;
+        color: inherit;
+      }
+
+      .menu-toggle svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          display: none;
+          flex-direction: column;
+          background: rgba(255, 255, 255, 0.9);
+          border-radius: 12px;
+          padding: 1rem;
+          box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+          position: absolute;
+          right: 1rem;
+          top: 80px;
+          width: 220px;
+          gap: 0.75rem;
+        }
+
+        nav.open {
+          display: flex;
+        }
+
+        html.dark nav {
+          background: rgba(18, 18, 35, 0.95);
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER / NAVBAR -->
+    <header>
+      <div class="navbar-container">
+        <!-- Brand -->
+        <a href="index.html" class="brand">
+          <div class="brand-icon">{ }</div>
+          <span class="brand-name">DevHub</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="forum.html">Forum</a>
+          <a href="projects.html">Projects</a>
+          <a href="events.html">Events</a>
+          <a href="blogs.html">Blogs</a>
+          <a href="chat.html">Chat</a>
+        </nav>
+
+        <!-- Controls -->
+        <div class="controls" style="display:flex;align-items:center;gap:12px;">
+          <button id="theme-toggle" aria-label="Toggle theme">
+            <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707"
+              />
+              <circle cx="12" cy="12" r="4" />
+            </svg>
+            <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              />
+            </svg>
+          </button>
+
+          <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <script>
+      // --- Theme Toggle Logic (matches home page) ---
+      const html = document.documentElement;
+      const themeToggle = document.getElementById("theme-toggle");
+      const savedTheme = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      if (savedTheme === "dark" || (!savedTheme && prefersDark)) html.classList.add("dark");
+
+      themeToggle.addEventListener("click", () => {
+        html.classList.toggle("dark");
+        const isDark = html.classList.contains("dark");
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+      });
+
+      // --- Mobile Menu ---
+      const menuToggle = document.getElementById("menu-toggle");
+      const nav = document.querySelector("nav");
+      menuToggle.addEventListener("click", () => {
+        nav.classList.toggle("open");
+      });
+
+      // --- Active Page Highlight ---
+      const links = document.querySelectorAll("nav a");
+      const currentPage = window.location.pathname.split("/").pop();
+      links.forEach((link) => {
+        if (link.getAttribute("href") === currentPage)
+          link.classList.add("active");
+      });
+    </script>
+  </body>
+</html>

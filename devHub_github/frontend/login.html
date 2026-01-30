@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevHub • Login</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            boxShadow: {
+              glow: "0 0 20px rgba(99,102,241,0.3)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Global Theme -->
+    <link rel="stylesheet" href="styles/devhub-theme.css" />
+    <link rel="stylesheet" href="styles/login.css" />
+  </head>
+
+  <body
+    class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 min-h-screen flex items-center justify-center font-[Inter]"
+  >
+    <!-- Theme toggle -->
+    <button
+      id="theme-toggle"
+      class="absolute top-5 right-5 rounded-xl border border-zinc-200 bg-zinc-100 p-2 hover:bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+      aria-label="Toggle theme"
+    >
+      <svg
+        id="icon-sun"
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5 text-zinc-700 dark:hidden"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707"
+        />
+        <circle cx="12" cy="12" r="4" />
+      </svg>
+      <svg
+        id="icon-moon"
+        xmlns="http://www.w3.org/2000/svg"
+        class="hidden h-5 w-5 text-zinc-300 dark:block"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+      </svg>
+    </button>
+
+    <!-- Login Container -->
+    <main
+      class="w-full max-w-md mx-auto bg-white/70 dark:bg-zinc-900/70 backdrop-blur-xl rounded-2xl shadow-lg dark:shadow-softdark p-8 border border-zinc-200 dark:border-zinc-800 transition-all"
+    >
+      <!-- Logo -->
+      <div class="flex justify-center mb-6">
+        <div
+          class="h-12 w-12 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold text-lg shadow-glow"
+        >
+          { }
+        </div>
+      </div>
+
+      <h1 class="text-2xl font-semibold text-center mb-1">Welcome back</h1>
+      <p class="text-center text-sm text-zinc-500 dark:text-zinc-400 mb-6">
+        Log in to continue connecting, learning, and collaborating on DevHub.
+      </p>
+
+      <!-- Form -->
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="text-sm font-medium text-zinc-700 dark:text-zinc-300"
+            >Email or Username</label
+          >
+          <input
+            id="email"
+            type="text"
+            placeholder="alex@example.com or alex_dev"
+            required
+            class="w-full mt-1 px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition"
+          />
+        </div>
+
+        <div>
+          <label class="text-sm font-medium text-zinc-700 dark:text-zinc-300"
+            >Password</label
+          >
+          <input
+            id="password"
+            type="password"
+            placeholder="••••••••"
+            required
+            class="w-full mt-1 px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition"
+          />
+        </div>
+
+        <div class="flex items-center justify-between text-sm">
+          <label class="flex items-center gap-2">
+            <input
+              type="checkbox"
+              class="accent-indigo-600 dark:accent-violet-500 rounded"
+            />
+            Remember me
+          </label>
+          <a
+            href="forgot-password.html"
+            class="text-indigo-600 dark:text-indigo-400 hover:underline"
+            >Forgot password?</a
+          >
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-semibold py-2.5 rounded-xl shadow-glow hover:brightness-110 transition"
+        >
+          Sign In
+        </button>
+
+        <div
+          class="flex items-center justify-center gap-2 text-sm text-zinc-500 dark:text-zinc-400"
+        >
+          <span>Don’t have an account?</span>
+          <a
+            href="sign-up.html"
+            class="text-indigo-600 dark:text-indigo-400 font-medium hover:underline"
+            >Create one</a
+          >
+        </div>
+      </form>
+
+      <!-- Divider -->
+      <div class="my-6 flex items-center">
+        <div class="flex-1 h-px bg-zinc-200 dark:bg-zinc-800"></div>
+        <span class="px-3 text-xs text-zinc-500 dark:text-zinc-400">or</span>
+        <div class="flex-1 h-px bg-zinc-200 dark:bg-zinc-800"></div>
+      </div>
+
+      <!-- OAuth Buttons -->
+      <div class="space-y-3">
+        <button
+          type="button"
+          class="w-full flex items-center justify-center gap-3 border border-zinc-200 dark:border-zinc-700 rounded-xl py-2.5 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+        >
+          <img
+            src="https://www.svgrepo.com/show/475656/google-color.svg"
+            alt="Google"
+            class="h-5 w-5"
+          />
+          Continue with Google
+        </button>
+
+        <button
+          type="button"
+          class="w-full flex items-center justify-center gap-3 border border-zinc-200 dark:border-zinc-700 rounded-xl py-2.5 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+        >
+          <img
+            src="https://www.svgrepo.com/show/512317/github-142.svg"
+            alt="GitHub"
+            class="h-5 w-5 invert dark:invert-0"
+          />
+          Continue with GitHub
+        </button>
+      </div>
+    </main>
+
+    <!-- Scripts -->
+    <script>
+      const html = document.documentElement;
+      const saved = localStorage.getItem("theme");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && systemDark)) html.classList.add("dark");
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        html.classList.toggle("dark");
+        localStorage.setItem(
+          "theme",
+          html.classList.contains("dark") ? "dark" : "light"
+        );
+      });
+    </script>
+    <script src="./js/auth.js"></script>
+  </body>
+</html>

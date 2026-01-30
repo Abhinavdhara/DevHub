@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevHub • My Connections</title>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles/connections.css"/>
+  </head>
+
+  <body>
+    <!-- Navbar Include -->
+    <header id="navbar-placeholder"></header>
+
+    <main class="max-w-5xl mx-auto px-4 py-10">
+  <header class="mb-6 text-center">
+    <h1 class="text-2xl font-semibold">Connections</h1>
+    <p class="text-sm text-zinc-500 dark:text-zinc-400">
+      Manage your DevHub network and requests.
+    </p>
+  </header>
+
+  <!-- Tabs -->
+  <div class="flex justify-center gap-3 border-b border-zinc-200 dark:border-zinc-800 mb-6">
+    <button class="tab-btn active" data-tab="connections">My Connections</button>
+    <button class="tab-btn" data-tab="received">Received Requests</button>
+    <button class="tab-btn" data-tab="sent">Sent Requests</button>
+  </div>
+
+  <!-- Dynamic area -->
+  <section id="tab-content" class="space-y-4"></section>
+</main>
+
+
+    <!-- Footer Include -->
+    <footer id="footer-placeholder"></footer>
+
+    <script src="./js/connections.js">
+    </script>
+  </body>
+</html>

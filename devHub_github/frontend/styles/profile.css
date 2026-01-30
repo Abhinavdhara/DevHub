@@ -1,0 +1,127 @@
+/* ---------------------------------------------------
+   DevHub Profile Page Styles
+   Light Mode: Skype aesthetic
+   Dark Mode: Gamma aesthetic
+--------------------------------------------------- */
+
+
+/* ---------- Sections ---------- */
+section {
+  transition: all 0.4s ease;
+  backdrop-filter: blur(20px);
+}
+section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 120, 215, 0.05);
+}
+body.dark section:hover {
+  box-shadow: 0 4px 25px rgba(157, 134, 255, 0.1);
+}
+
+/* ---------- Profile Header ---------- */
+section:first-of-type img {
+  transition: all 0.3s ease;
+}
+section:first-of-type img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 25px rgba(99, 102, 241, 0.35);
+}
+body.dark section:first-of-type img:hover {
+  box-shadow: 0 0 30px rgba(157, 134, 255, 0.4);
+}
+
+/* ---------- Edit Button ---------- */
+a[href="edit-profile.html"] {
+  transition: all 0.3s ease;
+}
+a[href="edit-profile.html"]:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+}
+
+/* ---------- Tags (Skills) ---------- */
+section:first-of-type span {
+  transition: all 0.25s ease;
+}
+section:first-of-type span:hover {
+  background: #0078d7;
+  color: #fff;
+  transform: translateY(-1px);
+}
+body.dark section:first-of-type span:hover {
+  background: #9d86ff;
+  color: #fff;
+}
+
+/* ---------- Project Cards ---------- */
+section div.grid > div {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+section div.grid > div:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px rgba(0, 120, 215, 0.1);
+}
+body.dark section div.grid > div:hover {
+  box-shadow: 0 0 25px rgba(157, 134, 255, 0.15);
+}
+
+/* ---------- Achievements ---------- */
+section:last-of-type div.flex > div {
+  transition: all 0.3s ease;
+}
+section:last-of-type div.flex > div:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 18px rgba(0, 120, 215, 0.15);
+}
+body.dark section:last-of-type div.flex > div:hover {
+  box-shadow: 0 0 25px rgba(157, 134, 255, 0.25);
+}
+
+/* ---------- Text ---------- */
+h1, h2, h3 {
+  transition: color 0.3s ease;
+}
+a {
+  transition: color 0.25s ease;
+}
+a:hover {
+  color: #0078d7;
+}
+body.dark a:hover {
+  color: #9d86ff;
+}
+
+/* ---------- Fade animation ---------- */
+main {
+  animation: fadeUp 0.6s ease-out;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cdd9e8;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0078d7;
+}
+body.dark ::-webkit-scrollbar-thumb {
+  background: rgba(157, 134, 255, 0.25);
+}
+body.dark ::-webkit-scrollbar-thumb:hover {
+  background: #9d86ff;
+}

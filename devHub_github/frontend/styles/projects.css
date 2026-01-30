@@ -1,0 +1,270 @@
+/* ---------------------------------------------------
+   DevHub Projects Page Styles
+   Light Mode: Skype Aesthetic
+   Dark Mode: Gamma Aesthetic
+--------------------------------------------------- */
+
+body {
+  font-family: "Inter", sans-serif;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+
+/* ---------- Title ---------- */
+h1 {
+  font-weight: 700;
+  background: linear-gradient(90deg, #0078d7, #00aaff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  letter-spacing: -0.3px;
+}
+body.dark h1 {
+  background: linear-gradient(90deg, #9d86ff, #6d6aff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Search Input ---------- */
+input[type="text"] {
+  border-radius: 12px;
+  border: 1px solid #dbe7f5;
+  background: #f9fbff;
+  color: #1a1f2b;
+  font-size: 0.95rem;
+  padding: 10px 14px;
+  transition: all 0.25s ease;
+  font-weight: 500;
+}
+input[type="text"]:focus {
+  outline: none;
+  border-color: #0078d7;
+  box-shadow: 0 0 8px rgba(0, 120, 215, 0.25);
+}
+input[type="text"]:hover {
+  border-color: #0078d7;
+}
+body.dark input[type="text"] {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f5f5ff;
+}
+body.dark input[type="text"]:focus {
+  border-color: #9d86ff;
+  box-shadow: 0 0 10px rgba(157, 134, 255, 0.3);
+}
+
+/* ===================================================
+   Custom Dropdown Component
+=================================================== */
+
+.custom-select {
+  position: relative;
+  width: 180px;
+  user-select: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Selected field */
+.select-selected {
+  background-color: #f9fbff;
+  border: 1px solid #dbe7f5;
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #1a1f2b;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='none' stroke='gray' stroke-width='2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M19 9l-7 7-7-7'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px;
+}
+.select-selected:hover {
+  border-color: #0078d7;
+  box-shadow: 0 0 10px rgba(0, 120, 215, 0.15);
+}
+body.dark .select-selected {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f5f5ff;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='none' stroke='%23cfcfff' stroke-width='2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M19 9l-7 7-7-7'/></svg>");
+}
+body.dark .select-selected:hover {
+  border-color: #9d86ff;
+  box-shadow: 0 0 15px rgba(157, 134, 255, 0.2);
+}
+
+/* Dropdown items */
+.select-items {
+  position: absolute;
+  top: 115%;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  border: 1px solid #dbe7f5;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  z-index: 99;
+  display: none;
+  animation: fadeDown 0.2s ease;
+}
+body.dark .select-items {
+  background-color: #1a1a26;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 25px rgba(157, 134, 255, 0.1);
+}
+
+/* Each option */
+.select-items div {
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #1a1f2b;
+}
+.select-items div:hover {
+  background: #0078d7;
+  color: #fff;
+}
+body.dark .select-items div {
+  color: #e4e4ff;
+}
+body.dark .select-items div:hover {
+  background: #9d86ff;
+  color: #fff;
+}
+
+/* Show the menu */
+.select-open .select-items {
+  display: block;
+}
+
+/* Animations */
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===================================================
+   Project Cards
+=================================================== */
+section div.p-5 {
+  transition: all 0.35s ease;
+  backdrop-filter: blur(15px);
+  border-radius: 16px;
+}
+section div.p-5:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 120, 215, 0.1);
+}
+body.dark section div.p-5:hover {
+  box-shadow: 0 8px 25px rgba(157, 134, 255, 0.15);
+}
+
+/* Card title */
+h3 {
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+h3:hover {
+  text-decoration: underline;
+  color: #0078d7;
+}
+body.dark h3:hover {
+  color: #9d86ff;
+}
+
+/* Project type label */
+span.text-xs {
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* Tags */
+section div.p-5 span.px-2 {
+  transition: all 0.25s ease;
+  cursor: default;
+}
+section div.p-5 span.px-2:hover {
+  background: #0078d7;
+  color: #fff;
+  transform: translateY(-1px);
+}
+body.dark section div.p-5 span.px-2:hover {
+  background: #9d86ff;
+  color: #fff;
+}
+
+/* ---------- Floating Action Button ---------- */
+a[href="create-project.html"] {
+  box-shadow: 0 0 25px rgba(99, 102, 241, 0.3);
+  animation: floatBtn 3s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+a[href="create-project.html"]:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px rgba(99, 102, 241, 0.4);
+}
+@keyframes floatBtn {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* ---------- Animations ---------- */
+main {
+  animation: fadeUp 0.6s ease-out;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cdd9e8;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0078d7;
+}
+body.dark ::-webkit-scrollbar-thumb {
+  background: rgba(157, 134, 255, 0.25);
+}
+body.dark ::-webkit-scrollbar-thumb:hover {
+  background: #9d86ff;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.4rem;
+  }
+  section {
+    grid-template-columns: 1fr;
+  }
+  input[type="text"],
+  .custom-select {
+    width: 100%;
+  }
+}
